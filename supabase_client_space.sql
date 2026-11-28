@@ -244,8 +244,8 @@ insert into public.client_invoices
   (client_id, invoice_no, title, period, amount, currency, status, issue_date, due_date, paid_at, notes, file_url)
 values
   ('envirosystech','INV-2026-003','Session 3 — Off-page SEO & handover','Session 3 · Week 5',
-   350.00,'USD','paid','2026-11-28','2026-11-28','2026-11-28 12:00+05:30',
-   null,null),
+   350.00,'USD','paid','2026-11-28','2026-11-28','2026-11-28 22:09+05:30',
+   'IMPS transfer · Ref #633222818045 · ₹32,334.00 received','envirosys/invoices/payment-28-nov.jpeg'),
   ('envirosystech','INV-2026-001','Session 1 — Website audit & fixes','Session 1 · Weeks 1–2',
    50.00,'USD','paid','2026-10-05','2026-10-05','2026-10-05 21:42+05:30',
    'UPI transfer · Txn #X37AQPAT · ₹4,804.00 received','envirosys/invoices/payment-05-oct.jpeg'),
