@@ -18,6 +18,7 @@
   scroll-margin-top:30px;
 }
 .aecf-wrap{width:min(1240px,calc(100% - 72px));margin:auto;position:relative;z-index:2}
+.aecf-section a,.aecf-section a:hover{text-decoration:none;color:inherit}
 .aecf-grid{display:grid;grid-template-columns:1.02fr .98fr;gap:60px;align-items:center}
 
 /* ---------- Section backgrounds ---------- */
