@@ -39,6 +39,62 @@
     form.addEventListener('input', updateFormState);
     form.addEventListener('change', updateFormState);
 
+    /* ---- floating-field effects: charge glow + caret sparks ---- */
+    function caretX(input) {
+      var cs = getComputedStyle(input);
+      var mirror = document.createElement('span');
+      mirror.style.cssText = 'position:absolute;left:-9999px;top:0;visibility:hidden;white-space:pre;font:' +
+        cs.font + ';letter-spacing:' + cs.letterSpacing;
+      mirror.textContent = (input.value || '').slice(0, input.selectionStart || 0);
+      document.body.appendChild(mirror);
+      var w = mirror.offsetWidth;
+      document.body.removeChild(mirror);
+      return w;
+    }
+
+    function emitSpark(field, input) {
+      var layer = field.querySelector('.aecf-spark-layer');
+      if (!layer) return;
+      var fRect = field.getBoundingClientRect();
+      var iRect = input.getBoundingClientRect();
+      var x = iRect.left - fRect.left + caretX(input) - (input.scrollLeft || 0);
+      var y = iRect.top - fRect.top + iRect.height * 0.42;
+      if (x < 8 || x > fRect.width - 8) return;
+      var s = document.createElement('span');
+      s.className = 'aecf-typing-spark';
+      s.style.left = x + 'px';
+      s.style.top = y + 'px';
+      s.style.setProperty('--dx', (Math.random() * 18 - 9).toFixed(1) + 'px');
+      s.style.setProperty('--dy', (-22 - Math.random() * 18).toFixed(1) + 'px');
+      layer.appendChild(s);
+      setTimeout(function () { if (s.parentNode) s.parentNode.removeChild(s); }, 1000);
+    }
+
+    function charge(field, input) {
+      var len = (input.value || '').length;
+      field.style.setProperty('--charge', Math.min(1, len / 26).toFixed(2));
+    }
+
+    Array.prototype.forEach.call(form.querySelectorAll('.aecf-field'), function (field) {
+      var input = field.querySelector('input, select, textarea');
+      if (!input) return;
+      var layer = document.createElement('span');
+      layer.className = 'aecf-spark-layer';
+      layer.setAttribute('aria-hidden', 'true');
+      field.appendChild(layer);
+      var last = (input.value || '').length;
+      input.addEventListener('input', function () {
+        var len = (input.value || '').length;
+        if (len > last && input.tagName === 'INPUT') emitSpark(field, input);
+        last = len;
+        charge(field, input);
+      });
+      input.addEventListener('focus', function () { charge(field, input); });
+      input.addEventListener('blur', function () {
+        if (!(input.value || '').length) field.style.setProperty('--charge', '0');
+      });
+    });
+
     form.addEventListener('submit', function (e) {
       e.preventDefault();
       if (submitBtn) { submitBtn.classList.add('loading'); submitBtn.disabled = true; }
@@ -59,6 +115,9 @@
       }).then(function () {
         form.reset();
         updateFormState();
+        Array.prototype.forEach.call(form.querySelectorAll('.aecf-field'), function (f) {
+          f.style.setProperty('--charge', '0');
+        });
         form.hidden = true;
         if (successBox) successBox.hidden = false;
         setStatus('', '');
