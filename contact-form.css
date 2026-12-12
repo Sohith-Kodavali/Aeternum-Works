@@ -10,13 +10,13 @@
   --aecf-ease:cubic-bezier(.16,1,.3,1);
   --aecf-spring:cubic-bezier(.34,1.56,.64,1);
 
-  --aecf-surface:linear-gradient(158deg,oklch(100% 0 0/.062),oklch(100% 0 0/.016));
-  --aecf-surface-focus:linear-gradient(158deg,oklch(100% 0 0/.1),oklch(100% 0 0/.032));
-  --aecf-hair:oklch(100% 0 0/.11);
-  --aecf-hair-hi:oklch(100% 0 0/.22);
+  --aecf-surface:linear-gradient(158deg,oklch(100% 0 0/.082),oklch(100% 0 0/.02));
+  --aecf-surface-focus:linear-gradient(158deg,oklch(100% 0 0/.125),oklch(100% 0 0/.04));
+  --aecf-hair:oklch(100% 0 0/.145);
+  --aecf-hair-hi:oklch(100% 0 0/.26);
   --aecf-ink:oklch(97% .008 80);
-  --aecf-ink-soft:oklch(74% .014 74);
-  --aecf-ink-dim:oklch(56% .016 68);
+  --aecf-ink-soft:oklch(78% .014 74);
+  --aecf-ink-dim:oklch(64% .016 68);
   --aecf-gold:oklch(82% .125 84);
   --aecf-gold-soft:oklch(90% .085 86);
 
@@ -30,16 +30,33 @@
 .aecf-section a,.aecf-section a:hover{text-decoration:none;color:inherit}
 .aecf-grid{display:grid;grid-template-columns:1.02fr .98fr;gap:64px;align-items:center}
 
-/* ---------- Bronze night ---------- */
+/* ---------- Warm bronze room ---------- */
 .aecf-dark{
   background:
-    radial-gradient(ellipse 74% 58% at 78% -8%,oklch(27% .016 66/.5),transparent 72%),
-    linear-gradient(180deg,oklch(15% .007 58) 0%,oklch(11.5% .005 52) 58%,oklch(13.5% .006 56) 100%);
+    radial-gradient(ellipse 58% 46% at 78% -6%,oklch(48% .055 76/.5),transparent 70%),
+    radial-gradient(ellipse 54% 46% at 6% 98%,oklch(34% .045 62/.55),transparent 72%),
+    radial-gradient(ellipse 86% 70% at 50% 118%,oklch(36% .045 68/.4),transparent 74%),
+    linear-gradient(168deg,oklch(28% .022 66) 0%,oklch(22.5% .018 60) 46%,oklch(25.5% .02 62) 100%);
+  border-top:1px solid oklch(80% .07 78/.16);
+  border-bottom:1px solid oklch(80% .07 78/.12);
 }
-/* soft vignette only — no coloured light */
+/* one warm haze, drifting slowly — same hue as the room */
+.aecf-dark::before{
+  content:'';position:absolute;inset:-12%;z-index:0;pointer-events:none;
+  background:
+    radial-gradient(closest-side at 70% 16%,oklch(54% .06 78/.26),transparent 72%),
+    radial-gradient(closest-side at 26% 80%,oklch(42% .05 64/.2),transparent 74%);
+  filter:blur(54px);
+  animation:aecfHaze 28s ease-in-out infinite alternate;
+}
+@keyframes aecfHaze{
+  0%{transform:translate3d(-1%,0,0) scale(1)}
+  100%{transform:translate3d(1.4%,1.2%,0) scale(1.05)}
+}
+/* gentle edge falloff — nothing near-black */
 .aecf-dark::after{
   content:'';position:absolute;inset:0;z-index:1;pointer-events:none;
-  background:radial-gradient(ellipse 92% 78% at 50% 40%,transparent 42%,oklch(7% .003 50/.75) 100%);
+  background:radial-gradient(ellipse 96% 84% at 50% 42%,transparent 58%,oklch(16% .012 56/.45) 100%);
 }
 
 /* ---------- Warm paper ---------- */
