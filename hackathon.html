@@ -322,15 +322,18 @@ footer{position:relative;z-index:1;text-align:center;padding:20px;color:var(--mu
 
           <div class="aecf-field">
             <label class="aecf-label" for="aecf-service">This is about</label>
-            <div class="aecf-select">
-              <select id="aecf-service" name="service" required>
-                <option value="" selected disabled>Select a topic</option>
-                <option>The hackathon itself</option>
-                <option>What the team does</option>
-                <option>Prize split</option>
-                <option>Something else</option>
-              </select>
-              <svg class="aecf-chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg>
+            <div class="aecf-select" data-aecf-select data-required="true" data-error="Please choose a topic.">
+              <button type="button" class="aecf-select-trigger" id="aecf-service" aria-haspopup="listbox" aria-expanded="false">
+                <span class="aecf-select-value">Select a topic</span>
+                <svg class="aecf-chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg>
+              </button>
+              <ul class="aecf-select-menu" role="listbox" aria-label="This is about" hidden>
+                <li class="aecf-option" role="option" tabindex="-1" aria-selected="false" data-value="The hackathon itself">The hackathon itself</li>
+                <li class="aecf-option" role="option" tabindex="-1" aria-selected="false" data-value="What the team does">What the team does</li>
+                <li class="aecf-option" role="option" tabindex="-1" aria-selected="false" data-value="Prize split">Prize split</li>
+                <li class="aecf-option" role="option" tabindex="-1" aria-selected="false" data-value="Something else">Something else</li>
+              </ul>
+              <input type="hidden" name="service" value="">
             </div>
           </div>
 

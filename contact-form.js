@@ -1,12 +1,139 @@
 /* ============================================================
-   AETERNUM — SHARED CONTACT FORM (Formspree AJAX + meter + success)
-   Applies to every form[data-aecf-form] on the page.
+   AETERNUM — SHARED CONTACT FORM
+   Formspree submit · custom dropdowns · progress · caret sparks
    ============================================================ */
 (function () {
   var forms = document.querySelectorAll('form[data-aecf-form]');
   if (!forms.length) return;
 
-  Array.prototype.forEach.call(forms, function (form) {
+  function forEach(list, fn) { Array.prototype.forEach.call(list, fn); }
+
+  /* ---------- custom dropdown ---------- */
+  function closeSelect(sel) {
+    if (!sel) return;
+    sel.classList.remove('is-open');
+    var menu = sel.querySelector('.aecf-select-menu');
+    var trigger = sel.querySelector('.aecf-select-trigger');
+    if (menu) menu.hidden = true;
+    if (trigger) trigger.setAttribute('aria-expanded', 'false');
+  }
+
+  function enhanceSelect(sel, onChange) {
+    var trigger = sel.querySelector('.aecf-select-trigger');
+    var valueEl = sel.querySelector('.aecf-select-value');
+    var menu = sel.querySelector('.aecf-select-menu');
+    var input = sel.querySelector('input[type="hidden"]');
+    if (!trigger || !menu || !valueEl || !input) return;
+    var field = sel.closest('.aecf-field');
+    var opts = Array.prototype.slice.call(menu.querySelectorAll('.aecf-option'));
+    var placeholder = valueEl.textContent;
+
+    function markActive(opt) {
+      forEach(opts, function (o) { o.classList.toggle('is-active', o === opt); });
+    }
+
+    function choose(opt) {
+      if (!opt) return;
+      input.value = opt.getAttribute('data-value') || '';
+      valueEl.textContent = opt.textContent.trim();
+      sel.classList.add('has-value');
+      sel.classList.remove('is-invalid');
+      forEach(opts, function (o) {
+        o.classList.toggle('is-selected', o === opt);
+        o.setAttribute('aria-selected', o === opt ? 'true' : 'false');
+      });
+      if (field) field.classList.add('is-filled');
+      closeSelect(sel);
+      trigger.focus();
+      if (onChange) onChange();
+    }
+
+    function open() {
+      forEach(document.querySelectorAll('.aecf-select.is-open'), function (o) {
+        if (o !== sel) closeSelect(o);
+      });
+      sel.classList.add('is-open');
+      menu.hidden = false;
+      trigger.setAttribute('aria-expanded', 'true');
+      var current = menu.querySelector('.aecf-option.is-selected') || opts[0];
+      markActive(current);
+      if (current) current.focus();
+    }
+
+    trigger.addEventListener('click', function (e) {
+      e.preventDefault();
+      if (sel.classList.contains('is-open')) closeSelect(sel);
+      else open();
+    });
+
+    trigger.addEventListener('keydown', function (e) {
+      if (e.key === 'ArrowDown' || e.key === 'Enter' || e.key === ' ') {
+        e.preventDefault();
+        open();
+      } else if (e.key === 'Escape') {
+        closeSelect(sel);
+      }
+    });
+
+    forEach(opts, function (opt) {
+      opt.addEventListener('mouseenter', function () { markActive(opt); });
+      opt.addEventListener('click', function (e) {
+        e.preventDefault();
+        choose(opt);
+      });
+    });
+
+    menu.addEventListener('keydown', function (e) {
+      var idx = opts.indexOf(document.activeElement);
+      if (e.key === 'ArrowDown') {
+        e.preventDefault();
+        var next = opts[idx + 1] || opts[0];
+        markActive(next); next.focus();
+      } else if (e.key === 'ArrowUp') {
+        e.preventDefault();
+        var prev = opts[idx - 1] || opts[opts.length - 1];
+        markActive(prev); prev.focus();
+      } else if (e.key === 'Home') {
+        e.preventDefault();
+        markActive(opts[0]); opts[0].focus();
+      } else if (e.key === 'End') {
+        e.preventDefault();
+        markActive(opts[opts.length - 1]); opts[opts.length - 1].focus();
+      } else if (e.key === 'Enter' || e.key === ' ') {
+        e.preventDefault();
+        if (idx > -1) choose(opts[idx]);
+      } else if (e.key === 'Escape' || e.key === 'Tab') {
+        closeSelect(sel);
+        if (e.key === 'Escape') trigger.focus();
+      }
+    });
+
+    sel.__isValid = function () {
+      return sel.getAttribute('data-required') !== 'true' || !!input.value;
+    };
+    sel.__error = function () { return sel.getAttribute('data-error') || 'Please choose an option.'; };
+    sel.__reset = function () {
+      input.value = '';
+      valueEl.textContent = placeholder;
+      sel.classList.remove('has-value', 'is-invalid', 'is-open');
+      menu.hidden = true;
+      trigger.setAttribute('aria-expanded', 'false');
+      forEach(opts, function (o) {
+        o.classList.remove('is-selected', 'is-active');
+        o.setAttribute('aria-selected', 'false');
+      });
+      if (field) field.classList.remove('is-filled');
+    };
+  }
+
+  document.addEventListener('click', function (e) {
+    forEach(document.querySelectorAll('.aecf-select.is-open'), function (sel) {
+      if (!sel.contains(e.target)) closeSelect(sel);
+    });
+  });
+
+  /* ---------- one form ---------- */
+  forEach(forms, function (form) {
     var card = form.closest('.aecf-card') || document;
     var statusEl = card.querySelector('.aecf-statusline');
     var submitBtn = form.querySelector('.aecf-submit');
@@ -15,6 +142,7 @@
     var againBtn = card.querySelector('.aecf-again');
     var meterFill = card.querySelector('.aecf-meter-fill');
     var defaultLabel = labelEl ? labelEl.textContent : '';
+    var selects = Array.prototype.slice.call(form.querySelectorAll('[data-aecf-select]'));
 
     function setStatus(msg, type) {
       if (!statusEl) return;
@@ -23,28 +151,30 @@
     }
 
     function updateFormState() {
-      var fields = form.querySelectorAll('input, select, textarea');
       var total = 0, filled = 0;
-      Array.prototype.forEach.call(fields, function (el) {
+      forEach(form.querySelectorAll('input, textarea'), function (el) {
         if (el.type === 'hidden' || el.classList.contains('aecf-hp')) return;
         total++;
         var val = (el.value || '').trim();
         var wrap = el.closest('.aecf-field');
         if (wrap) wrap.classList.toggle('is-filled', !!val);
-        if (el.tagName === 'SELECT') el.classList.toggle('is-empty', !val);
+        if (val) filled++;
+      });
+      forEach(selects, function (sel) {
+        total++;
+        var input = sel.querySelector('input[type="hidden"]');
+        var val = input ? (input.value || '').trim() : '';
+        var wrap = sel.closest('.aecf-field');
+        if (wrap) wrap.classList.toggle('is-filled', !!val);
         if (val) filled++;
       });
       var pct = total ? Math.round((filled / total) * 100) : 0;
-      if (meterFill) {
-        meterFill.style.width = pct + '%';
-        meterFill.classList.toggle('has-fill', pct > 0);
-      }
+      if (meterFill) meterFill.style.width = pct + '%';
     }
 
-    form.addEventListener('input', updateFormState);
-    form.addEventListener('change', updateFormState);
+    forEach(selects, function (sel) { enhanceSelect(sel, updateFormState); });
 
-    /* ---- floating-field effects: charge glow + caret sparks ---- */
+    /* caret sparks */
     function caretX(input) {
       var cs = getComputedStyle(input);
       var mirror = document.createElement('span');
@@ -69,19 +199,14 @@
       s.className = 'aecf-typing-spark';
       s.style.left = x + 'px';
       s.style.top = y + 'px';
-      s.style.setProperty('--dx', (Math.random() * 18 - 9).toFixed(1) + 'px');
-      s.style.setProperty('--dy', (-22 - Math.random() * 18).toFixed(1) + 'px');
+      s.style.setProperty('--dx', (Math.random() * 16 - 8).toFixed(1) + 'px');
+      s.style.setProperty('--dy', (-20 - Math.random() * 16).toFixed(1) + 'px');
       layer.appendChild(s);
-      setTimeout(function () { if (s.parentNode) s.parentNode.removeChild(s); }, 1000);
+      setTimeout(function () { if (s.parentNode) s.parentNode.removeChild(s); }, 950);
     }
 
-    function charge(field, input) {
-      var len = (input.value || '').length;
-      field.style.setProperty('--charge', Math.min(1, len / 26).toFixed(2));
-    }
-
-    Array.prototype.forEach.call(form.querySelectorAll('.aecf-field'), function (field) {
-      var input = field.querySelector('input, select, textarea');
+    forEach(form.querySelectorAll('.aecf-field'), function (field) {
+      var input = field.querySelector('input:not([type="hidden"]), textarea');
       if (!input) return;
       var layer = document.createElement('span');
       layer.className = 'aecf-spark-layer';
@@ -90,18 +215,31 @@
       var last = (input.value || '').length;
       input.addEventListener('input', function () {
         var len = (input.value || '').length;
-        if (len > last && input.tagName === 'INPUT') emitSpark(field, input);
+        if (len > last) emitSpark(field, input);
         last = len;
-        charge(field, input);
-      });
-      input.addEventListener('focus', function () { charge(field, input); });
-      input.addEventListener('blur', function () {
-        if (!(input.value || '').length) field.style.setProperty('--charge', '0');
       });
     });
 
+    form.addEventListener('input', updateFormState);
+    form.addEventListener('change', updateFormState);
+
     form.addEventListener('submit', function (e) {
       e.preventDefault();
+
+      var invalid = null;
+      forEach(selects, function (sel) {
+        if (!invalid && !sel.__isValid()) {
+          invalid = sel;
+          sel.classList.add('is-invalid');
+        }
+      });
+      if (invalid) {
+        setStatus(invalid.__error(), 'error');
+        var trigger = invalid.querySelector('.aecf-select-trigger');
+        if (trigger) trigger.focus();
+        return;
+      }
+
       if (submitBtn) { submitBtn.classList.add('loading'); submitBtn.disabled = true; }
       if (labelEl) labelEl.textContent = 'Sending';
       setStatus('', '');
@@ -119,10 +257,8 @@
         });
       }).then(function () {
         form.reset();
+        forEach(selects, function (sel) { sel.__reset(); });
         updateFormState();
-        Array.prototype.forEach.call(form.querySelectorAll('.aecf-field'), function (f) {
-          f.style.setProperty('--charge', '0');
-        });
         form.hidden = true;
         if (successBox) successBox.hidden = false;
         setStatus('', '');
@@ -138,9 +274,10 @@
       againBtn.addEventListener('click', function () {
         if (successBox) successBox.hidden = true;
         form.hidden = false;
+        forEach(selects, function (sel) { sel.__reset(); });
         updateFormState();
         setStatus('', '');
-        var first = form.querySelector('input:not([type=hidden]), select, textarea');
+        var first = form.querySelector('input:not([type="hidden"]), textarea');
         if (first) setTimeout(function () { first.focus(); }, 60);
       });
     }

@@ -498,31 +498,37 @@ footer{position:relative;padding:0;overflow:hidden}.footer-divider{height:2px;ba
           <div class="aecf-row">
             <div class="aecf-field">
               <label class="aecf-label" for="aecf-service">Service needed</label>
-              <div class="aecf-select">
-                <select id="aecf-service" name="service" required>
-                  <option value="" selected disabled>Select a service</option>
-                  <option>Website Design</option>
-                  <option>Web Development</option>
-                  <option>Brand Identity</option>
-                  <option>SEO</option>
-                  <option>AI Solutions</option>
-                  <option>Something else</option>
-                </select>
-                <svg class="aecf-chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg>
+              <div class="aecf-select" data-aecf-select data-required="true" data-error="Please choose a service.">
+                <button type="button" class="aecf-select-trigger" id="aecf-service" aria-haspopup="listbox" aria-expanded="false">
+                  <span class="aecf-select-value">Select a service</span>
+                  <svg class="aecf-chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg>
+                </button>
+                <ul class="aecf-select-menu" role="listbox" aria-label="Service needed" hidden>
+                  <li class="aecf-option" role="option" tabindex="-1" aria-selected="false" data-value="Website Design">Website Design</li>
+                  <li class="aecf-option" role="option" tabindex="-1" aria-selected="false" data-value="Web Development">Web Development</li>
+                  <li class="aecf-option" role="option" tabindex="-1" aria-selected="false" data-value="Brand Identity">Brand Identity</li>
+                  <li class="aecf-option" role="option" tabindex="-1" aria-selected="false" data-value="SEO">SEO</li>
+                  <li class="aecf-option" role="option" tabindex="-1" aria-selected="false" data-value="AI Solutions">AI Solutions</li>
+                  <li class="aecf-option" role="option" tabindex="-1" aria-selected="false" data-value="Something else">Something else</li>
+                </ul>
+                <input type="hidden" name="service" value="">
               </div>
             </div>
             <div class="aecf-field">
               <label class="aecf-label" for="aecf-budget">Budget <span class="aecf-opt">optional</span></label>
-              <div class="aecf-select">
-                <select id="aecf-budget" name="budget">
-                  <option value="" selected disabled>Select range</option>
-                  <option>Under ₹25,000</option>
-                  <option>₹25,000 – ₹75,000</option>
-                  <option>₹75,000 – ₹2,00,000</option>
-                  <option>₹2,00,000+</option>
-                  <option>Not sure yet</option>
-                </select>
-                <svg class="aecf-chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg>
+              <div class="aecf-select" data-aecf-select>
+                <button type="button" class="aecf-select-trigger" id="aecf-budget" aria-haspopup="listbox" aria-expanded="false">
+                  <span class="aecf-select-value">Select range</span>
+                  <svg class="aecf-chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg>
+                </button>
+                <ul class="aecf-select-menu" role="listbox" aria-label="Budget" hidden>
+                  <li class="aecf-option" role="option" tabindex="-1" aria-selected="false" data-value="Under ₹25,000">Under ₹25,000</li>
+                  <li class="aecf-option" role="option" tabindex="-1" aria-selected="false" data-value="₹25,000 – ₹75,000">₹25,000 – ₹75,000</li>
+                  <li class="aecf-option" role="option" tabindex="-1" aria-selected="false" data-value="₹75,000 – ₹2,00,000">₹75,000 – ₹2,00,000</li>
+                  <li class="aecf-option" role="option" tabindex="-1" aria-selected="false" data-value="₹2,00,000+">₹2,00,000+</li>
+                  <li class="aecf-option" role="option" tabindex="-1" aria-selected="false" data-value="Not sure yet">Not sure yet</li>
+                </ul>
+                <input type="hidden" name="budget" value="">
               </div>
             </div>
           </div>
