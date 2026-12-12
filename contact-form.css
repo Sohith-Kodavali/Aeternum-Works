@@ -34,6 +34,8 @@
 /* ---------- Deep space backdrop ---------- */
 .aecf-dark{
   background:
+    linear-gradient(180deg,oklch(7% .02 288/.75) 0%,transparent 13%),
+    linear-gradient(0deg,oklch(8% .022 48/.8) 0%,transparent 12%),
     radial-gradient(ellipse 68% 62% at 14% 6%,oklch(44% .16 292/.55),transparent 62%),
     radial-gradient(ellipse 58% 55% at 88% 16%,oklch(52% .15 232/.42),transparent 64%),
     radial-gradient(ellipse 78% 62% at 58% 108%,oklch(58% .15 62/.34),transparent 66%),
@@ -195,7 +197,9 @@ a.aecf-channel:hover{
   content:'';position:absolute;right:-1px;top:50%;width:4px;height:4px;border-radius:50%;
   transform:translateY(-50%);background:oklch(96% .05 88);
   box-shadow:0 0 8px oklch(90% .1 86),0 0 18px oklch(78% .15 82/.8);
+  opacity:0;transition:opacity .4s var(--aecf-ease);
 }
+.aecf-meter-fill.has-fill::after{opacity:1}
 
 .aecf-form{display:grid;gap:14px}
 .aecf-row{display:grid;grid-template-columns:1fr 1fr;gap:14px}
@@ -290,6 +294,7 @@ a.aecf-channel:hover{
 .aecf-field select:focus,
 .aecf-field textarea:focus{outline:none}
 .aecf-field select{cursor:pointer;padding-right:24px}
+.aecf-field select.is-empty{color:var(--aecf-ink-dim)}
 .aecf-field select option{background:#1a1526;color:#f3eee4}
 .aecf-light .aecf-field select option{background:#fff;color:#241f2e}
 .aecf-field input:-webkit-autofill,

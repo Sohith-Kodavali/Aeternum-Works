@@ -31,9 +31,14 @@
         var val = (el.value || '').trim();
         var wrap = el.closest('.aecf-field');
         if (wrap) wrap.classList.toggle('is-filled', !!val);
+        if (el.tagName === 'SELECT') el.classList.toggle('is-empty', !val);
         if (val) filled++;
       });
-      if (meterFill) meterFill.style.width = (total ? Math.round((filled / total) * 100) : 0) + '%';
+      var pct = total ? Math.round((filled / total) * 100) : 0;
+      if (meterFill) {
+        meterFill.style.width = pct + '%';
+        meterFill.classList.toggle('has-fill', pct > 0);
+      }
     }
 
     form.addEventListener('input', updateFormState);
