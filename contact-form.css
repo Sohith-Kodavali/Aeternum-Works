@@ -250,20 +250,22 @@ a.aecf-channel:hover{
 .aecf-select.is-open .aecf-chev{transform:rotate(180deg);color:var(--aecf-gold)}
 
 .aecf-select-menu{
-  position:absolute;left:-11px;right:-11px;top:calc(100% + 9px);z-index:30;
+  position:absolute;left:-11px;right:-11px;top:calc(100% + 12px);z-index:40;
   list-style:none;margin:0;padding:6px;border-radius:14px;
-  background:linear-gradient(180deg,oklch(19% .008 56/.98),oklch(14% .006 52/.99));
-  border:1px solid oklch(74% .03 66/.2);
-  box-shadow:0 26px 60px -26px oklch(0% 0 0/.9),inset 0 1px 0 oklch(100% 0 0/.07);
+  background:linear-gradient(180deg,oklch(18.5% .008 56),oklch(14.5% .006 52));
+  border:1px solid oklch(78% .03 66/.22);
+  box-shadow:0 28px 60px -24px oklch(0% 0 0/.95),0 2px 10px oklch(0% 0 0/.5),inset 0 1px 0 oklch(100% 0 0/.08);
   max-height:264px;overflow:auto;
   animation:aecfMenuIn .24s var(--aecf-ease) both;
   transform-origin:top center;
 }
+/* the field owning an open menu must sit above its siblings */
+.aecf-field.is-menu-open{z-index:45}
 @keyframes aecfMenuIn{from{opacity:0;transform:translateY(-6px) scale(.985)}to{opacity:1;transform:none}}
 .aecf-light .aecf-select-menu{
-  background:linear-gradient(180deg,oklch(99.5% .005 86/.99),oklch(97% .008 82/.99));
+  background:linear-gradient(180deg,oklch(100% .004 86),oklch(97.5% .008 82));
   border-color:oklch(60% .03 70/.18);
-  box-shadow:0 24px 50px -26px oklch(45% .03 60/.35),inset 0 1px 0 oklch(100% 0 0/.95);
+  box-shadow:0 24px 50px -26px oklch(45% .03 60/.4),0 2px 8px oklch(45% .03 60/.12),inset 0 1px 0 oklch(100% 0 0/.95);
 }
 .aecf-option{
   display:flex;align-items:center;justify-content:space-between;gap:12px;

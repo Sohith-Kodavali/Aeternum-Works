@@ -14,8 +14,10 @@
     sel.classList.remove('is-open');
     var menu = sel.querySelector('.aecf-select-menu');
     var trigger = sel.querySelector('.aecf-select-trigger');
+    var field = sel.closest('.aecf-field');
     if (menu) menu.hidden = true;
     if (trigger) trigger.setAttribute('aria-expanded', 'false');
+    if (field) field.classList.remove('is-menu-open');
   }
 
   function enhanceSelect(sel, onChange) {
@@ -55,6 +57,7 @@
       sel.classList.add('is-open');
       menu.hidden = false;
       trigger.setAttribute('aria-expanded', 'true');
+      if (field) field.classList.add('is-menu-open');
       var current = menu.querySelector('.aecf-option.is-selected') || opts[0];
       markActive(current);
       if (current) current.focus();
@@ -118,6 +121,7 @@
       sel.classList.remove('has-value', 'is-invalid', 'is-open');
       menu.hidden = true;
       trigger.setAttribute('aria-expanded', 'false');
+      if (field) field.classList.remove('is-menu-open');
       forEach(opts, function (o) {
         o.classList.remove('is-selected', 'is-active');
         o.setAttribute('aria-selected', 'false');
