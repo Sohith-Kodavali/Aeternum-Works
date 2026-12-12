@@ -30,34 +30,22 @@
 .aecf-section a,.aecf-section a:hover{text-decoration:none;color:inherit}
 .aecf-grid{display:grid;grid-template-columns:1.02fr .98fr;gap:64px;align-items:center}
 
-/* ---------- Warm bronze room ---------- */
+/* ---------- Section shell — same language as every other section ---------- */
 .aecf-dark{
+  border-top:1px solid oklch(80% .07 78/.14);
+  border-bottom:1px solid oklch(80% .07 78/.1);
+}
+.aecf-bg{
+  position:absolute;inset:0;z-index:0;pointer-events:none;
   background:
-    radial-gradient(ellipse 58% 46% at 78% -6%,oklch(48% .055 76/.5),transparent 70%),
-    radial-gradient(ellipse 54% 46% at 6% 98%,oklch(34% .045 62/.55),transparent 72%),
-    radial-gradient(ellipse 86% 70% at 50% 118%,oklch(36% .045 68/.4),transparent 74%),
-    linear-gradient(168deg,oklch(28% .022 66) 0%,oklch(22.5% .018 60) 46%,oklch(25.5% .02 62) 100%);
-  border-top:1px solid oklch(80% .07 78/.16);
-  border-bottom:1px solid oklch(80% .07 78/.12);
+    radial-gradient(ellipse at 50% 45%,oklch(78% .16 82/.15),transparent 52%),
+    radial-gradient(ellipse at 22% 28%,oklch(43% .09 82/.12),transparent 46%),
+    radial-gradient(ellipse at 80% 82%,oklch(70% .12 82/.09),transparent 52%),
+    var(--black,oklch(5% .012 75));
 }
-/* one warm haze, drifting slowly — same hue as the room */
-.aecf-dark::before{
-  content:'';position:absolute;inset:-12%;z-index:0;pointer-events:none;
-  background:
-    radial-gradient(closest-side at 70% 16%,oklch(54% .06 78/.26),transparent 72%),
-    radial-gradient(closest-side at 26% 80%,oklch(42% .05 64/.2),transparent 74%);
-  filter:blur(54px);
-  animation:aecfHaze 28s ease-in-out infinite alternate;
-}
-@keyframes aecfHaze{
-  0%{transform:translate3d(-1%,0,0) scale(1)}
-  100%{transform:translate3d(1.4%,1.2%,0) scale(1.05)}
-}
-/* gentle edge falloff — nothing near-black */
-.aecf-dark::after{
-  content:'';position:absolute;inset:0;z-index:1;pointer-events:none;
-  background:radial-gradient(ellipse 96% 84% at 50% 42%,transparent 58%,oklch(16% .012 56/.45) 100%);
-}
+.aecf-light .aecf-bg{display:none}
+.aecf-section .section-particles{position:absolute;inset:0;z-index:1;pointer-events:none}
+.aecf-light .section-particles{display:none}
 
 /* ---------- Warm paper ---------- */
 .aecf-light{

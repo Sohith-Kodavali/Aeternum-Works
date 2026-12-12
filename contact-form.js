@@ -288,4 +288,69 @@
 
     updateFormState();
   });
+
+  /* ---------- section dots — same treatment as the other sections ---------- */
+  (function () {
+    var canvas = document.getElementById('contactParticles');
+    if (!canvas) return;
+    var section = canvas.closest('.aecf-section');
+    if (!section || section.classList.contains('aecf-light')) return;
+    var ctx = canvas.getContext('2d');
+    if (!ctx) return;
+
+    var color = 'oklch(78% .16 82';
+    var particles = [], w = 0, h = 0, mx = 0, my = 0, rAF = null;
+
+    function resize() {
+      var rect = canvas.parentElement.getBoundingClientRect();
+      w = canvas.width = rect.width;
+      h = canvas.height = rect.height;
+    }
+    resize();
+    window.addEventListener('resize', resize);
+
+    for (var i = 0; i < 60; i++) {
+      particles.push({
+        x: Math.random() * w,
+        y: Math.random() * h,
+        vx: (Math.random() - .5) * .5,
+        vy: -Math.random() * .7 - .3,
+        size: Math.random() * 2.2 + .8,
+        opacity: Math.random() * .35 + .12
+      });
+    }
+
+    window.addEventListener('pointermove', function (e) {
+      var rect = canvas.getBoundingClientRect();
+      mx = e.clientX - rect.left;
+      my = e.clientY - rect.top;
+    });
+
+    function animate() {
+      rAF = requestAnimationFrame(animate);
+      ctx.clearRect(0, 0, w, h);
+      for (var i = 0; i < particles.length; i++) {
+        var p = particles[i];
+        var dx = mx - p.x, dy = my - p.y, dist = Math.sqrt(dx * dx + dy * dy);
+        if (dist < 200) { p.vx += dx / dist * .025; p.vy += dy / dist * .025; }
+        p.x += p.vx; p.y += p.vy;
+        p.vx *= .99; p.vy *= .99;
+        if (p.y < -20) { p.y = h + 20; p.x = Math.random() * w; }
+        if (p.x < -20 || p.x > w + 20) { p.x = Math.random() * w; }
+        ctx.beginPath();
+        ctx.arc(p.x, p.y, p.size, 0, Math.PI * 2);
+        ctx.fillStyle = color + '/' + p.opacity + ')';
+        ctx.fill();
+      }
+    }
+
+    if ('IntersectionObserver' in window) {
+      new IntersectionObserver(function (es) {
+        if (es[0].isIntersecting) { if (!rAF) animate(); }
+        else if (rAF) { cancelAnimationFrame(rAF); rAF = null; }
+      }, { threshold: 0 }).observe(section);
+    } else {
+      animate();
+    }
+  })();
 })();
