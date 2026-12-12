@@ -373,10 +373,7 @@ section:not(.hero){scroll-margin-top:30px;position:relative;isolation:isolate}
 .metrics{padding:32px 0 32px 36px;display:grid;align-content:center}.metric-grid{display:grid;grid-template-columns:repeat(4,1fr);margin-top:28px;position:relative}.metric{text-align:center;padding:0 16px;border-right:1px solid var(--softline);position:relative}.metric:last-child{border:0}.metric-count{display:block;font:500 clamp(2.2rem,4vw,3.4rem)/.9 var(--serif);background:linear-gradient(180deg,var(--gold) 40%,var(--gold3));-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent;transition:transform .3s var(--spring)}.metric:hover .metric-count{transform:scale(1.1)}.metric span{display:block;margin-top:8px;color:var(--muted);font-size:.65rem;line-height:1.35}.metric::after{content:'';position:absolute;bottom:-8px;left:20%;right:20%;height:1px;background:linear-gradient(90deg,transparent,var(--gold3),transparent)}
 
 /* ===== TESTIMONIALS — Infinite Marquee ===== */
-.testimonials{padding:80px 0 100px;position:relative;overflow:hidden}.testimonial-marquee{position:relative;overflow:hidden;width:100%}.testimonial-marquee::before,.testimonial-marquee::after{content:'';position:absolute;inset:0 auto;width:140px;z-index:2;pointer-events:none}.testimonial-marquee::before{left:0;background:linear-gradient(to right,var(--black),transparent)}.testimonial-marquee::after{right:0;background:linear-gradient(to left,var(--black),transparent)}.testimonial-track{display:flex;gap:18px;width:max-content;animation:marqueeScroll 35s linear infinite}.testimonial-track.paused{animation-play-state:paused}.quote-card{flex:0 0 380px;min-height:200px;padding:24px;border:1px solid oklch(27% .04 75/.5);border-radius:14px;background:oklch(12% .02 75/.5);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);transform-style:preserve-3d;perspective:500px;transition:border-color .3s,transform .4s var(--spring),box-shadow .4s}.quote-card:hover{border-color:var(--gold3);transform:translateY(-6px) translateZ(15px);box-shadow:0 16px 40px oklch(0% 0 0/.35),0 0 30px oklch(78% .16 82/.06)}.quote-card mark{display:block;color:var(--gold);font:3rem/.6 var(--serif);animation:quoteGlow 2.5s ease-in-out infinite}.quote-card p{margin-top:10px;color:var(--muted);font-size:.82rem;line-height:1.6}.by{display:flex;align-items:center;gap:12px;margin-top:18px}.avatar-ring{width:40px;height:40px;border-radius:50%;padding:2px;background:linear-gradient(135deg,var(--gold),var(--gold3));display:grid;place-items:center}.avatar-inner{width:100%;height:100%;border-radius:50%;background:var(--deep);display:grid;place-items:center;color:var(--gold);font:1rem var(--serif)}.by-text strong{display:block;color:var(--gold2);font-size:.7rem}.by-text span{display:block;color:var(--dim);font-size:.62rem}@keyframes marqueeScroll{to{transform:translateX(-50%)}}@keyframes quoteGlow{0%,100%{text-shadow:0 0 10px oklch(78% .16 82/.3)}50%{text-shadow:0 0 25px oklch(78% .16 82/.6)}}
-
-/* ===== CTA — Ambient Glow ===== */
-.cta{position:relative;overflow:hidden;padding:100px 0 110px;text-align:center;border-top:1px solid var(--line);border-bottom:1px solid var(--line);background:radial-gradient(ellipse at 50% 115%,oklch(66% .18 158/.16),transparent 55%),radial-gradient(ellipse at 18% 18%,oklch(37% .10 158/.14),transparent 45%),radial-gradient(ellipse at 82% 28%,oklch(55% .14 158/.1),transparent 42%),var(--deep);isolation:isolate}.cta .wrap{position:relative;z-index:2}.cta h2{position:relative;font:500 clamp(3rem,6vw,6rem)/.9 var(--serif);letter-spacing:-.055em;background:linear-gradient(90deg,var(--white),var(--gold),var(--white));background-size:200% 100%;-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent;animation:ctaShimmer 4s ease-in-out infinite}.cta h2 em{font-style:normal;-webkit-text-fill-color:var(--gold)}.cta p{position:relative;margin:18px auto 28px;color:var(--muted);font-size:.92rem;max-width:44ch}.cta .pill{position:relative;overflow:hidden}.cta .pill::after{content:'';position:absolute;inset:0;border-radius:inherit;background:radial-gradient(circle at var(--rx,50%) var(--ry,50%),oklch(100% 0 0/.25),transparent 60%);opacity:0;transition:opacity .2s}.cta .pill:active::after{opacity:1}@keyframes ctaShimmer{0%,100%{background-position:0% 50%}50%{background-position:100% 50%}}
+.testimonials{padding:80px 0 100px;position:relative;overflow:hidden}.testimonial-marquee{position:relative;overflow:hidden;width:100%}.testimonial-marquee::before,.testimonial-marquee::after{content:'';position:absolute;inset:0 auto;width:140px;z-index:2;pointer-events:none}.testimonial-marquee::before{left:0;background:linear-gradient(to right,var(--black),transparent)}.testimonial-marquee::after{right:0;background:linear-gradient(to left,var(--black),transparent)}.testimonial-track{display:flex;width:max-content;animation:marqueeScroll 58s linear infinite}.testimonial-track .t-group{display:flex;gap:18px;padding-right:18px;flex:0 0 auto}.testimonial-track.paused{animation-play-state:paused}.quote-card{flex:0 0 380px;min-height:200px;padding:24px;border:1px solid oklch(27% .04 75/.5);border-radius:14px;background:oklch(12% .02 75/.5);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);transform-style:preserve-3d;perspective:500px;transition:border-color .3s,transform .4s var(--spring),box-shadow .4s}.quote-card:hover{border-color:var(--gold3);transform:translateY(-6px) translateZ(15px);box-shadow:0 16px 40px oklch(0% 0 0/.35),0 0 30px oklch(78% .16 82/.06)}.quote-card mark{display:block;color:var(--gold);font:3rem/.6 var(--serif);animation:quoteGlow 2.5s ease-in-out infinite}.quote-card p{margin-top:10px;color:var(--muted);font-size:.82rem;line-height:1.6}.by{display:flex;align-items:center;gap:12px;margin-top:18px}.avatar-ring{width:40px;height:40px;border-radius:50%;padding:2px;background:linear-gradient(135deg,var(--gold),var(--gold3));display:grid;place-items:center}.avatar-inner{width:100%;height:100%;border-radius:50%;background:var(--deep);display:grid;place-items:center;color:var(--gold);font:1rem var(--serif)}.by-text strong{display:block;color:var(--gold2);font-size:.7rem}.by-text span{display:block;color:var(--dim);font-size:.62rem}@keyframes marqueeScroll{from{transform:translateX(0)}to{transform:translateX(-50%)}}@keyframes quoteGlow{0%,100%{text-shadow:0 0 10px oklch(78% .16 82/.3)}50%{text-shadow:0 0 25px oklch(78% .16 82/.6)}}
 
 /* ===== FOOTER — Premium ===== */
 footer{position:relative;padding:0}.footer-divider{height:2px;background:linear-gradient(90deg,transparent,var(--gold),var(--gold3),var(--gold),transparent);background-size:250% 100%;animation:dividerShift 5s linear infinite}.footer-inner{padding:48px 0 28px}.footergrid{display:grid;grid-template-columns:1.3fr repeat(3,1fr);gap:30px;padding-bottom:36px}.footerbrand p{max-width:25ch;margin-top:14px;color:var(--muted);font-size:.73rem}.footer-logo-glow{filter:drop-shadow(0 0 20px oklch(78% .16 82/.35));transition:filter .3s}.footer-logo-glow:hover{filter:drop-shadow(0 0 30px oklch(78% .16 82/.55))}.footercol h3{margin-bottom:12px;color:var(--gold);font-size:.67rem;letter-spacing:.13em;text-transform:uppercase}.footercol a,.footercol address{display:block;margin-bottom:6px;color:var(--muted);font-size:.73rem;font-style:normal;position:relative;width:fit-content}.footercol a::after{content:'';position:absolute;left:0;bottom:-2px;width:100%;height:1px;background:var(--gold);transform:scaleX(0);transform-origin:left;transition:transform .3s var(--ease)}.footercol a:hover{color:var(--white)}.footercol a:hover::after{transform:scaleX(1)}.footbottom{display:flex;justify-content:space-between;align-items:center;gap:20px;padding-top:20px;border-top:1px solid var(--line);color:var(--dim);font-size:.64rem}.socials{display:flex;gap:14px}.social-dot{display:grid;place-items:center;width:32px;height:32px;border-radius:50%;border:1px solid var(--line);color:var(--dim);font-size:.7rem;transition:all .3s var(--spring)}.social-dot:hover{background:radial-gradient(circle,var(--gold),var(--gold3));border-color:var(--gold);color:var(--black);transform:translateY(-3px);box-shadow:0 6px 20px oklch(78% .16 82/.25)}.top-link{display:grid;place-items:center;width:34px;height:34px;border:1px solid var(--gold3);border-radius:50%;color:var(--gold);transition:all .3s var(--spring);animation:topLinkBob 2s ease-in-out infinite}.top-link:hover{background:var(--gold);color:var(--black);box-shadow:0 0 20px oklch(78% .16 82/.3);animation:none}@keyframes topLinkBob{0%,100%{transform:translateY(0)}50%{transform:translateY(-5px)}}@keyframes dividerShift{to{background-position:250% 50%}}
@@ -652,10 +649,7 @@ a.service-card{cursor:pointer}
 .project-card-locked .locked-body p{color:var(--dim);font-size:.75rem;line-height:1.5}
 .project-card-locked .locked-tag{display:inline-block;margin-top:12px;padding:4px 10px;border-radius:20px;background:oklch(38% .08 248/.15);border:1px solid oklch(38% .08 248/.4);color:oklch(70% .10 248);font-size:.58rem;font-weight:700;letter-spacing:.12em;text-transform:uppercase}
 
-/* CTA — availability indicator */
-.cta-availability{display:inline-flex;align-items:center;gap:10px;margin:14px 0 4px;padding:8px 16px;border:1px solid oklch(66% .18 158 / .35);border-radius:999px;background:oklch(66% .18 158 / .06);font-size:.68rem;color:oklch(80% .1 158);letter-spacing:.05em}
-.cta-availability::before{content:'';width:8px;height:8px;border-radius:50%;background:oklch(66% .18 158);box-shadow:0 0 8px oklch(66% .18 158 / .8);animation:dotPulse 1.8s ease-in-out infinite}
-@keyframes dotPulse{0%,100%{transform:scale(1);opacity:1}50%{transform:scale(1.4);opacity:.6}}
+
 
 /* FOOTER — giant outlined AETERNUM wordmark background */
 .footer-wordmark{position:absolute;left:0;right:0;bottom:-30px;text-align:center;font:600 clamp(6rem,18vw,20rem)/1 var(--serif);letter-spacing:-.03em;color:transparent;-webkit-text-stroke:1px oklch(78% .16 82 / .12);text-stroke:1px oklch(78% .16 82 / .12);pointer-events:none;user-select:none;z-index:0;overflow:hidden}
@@ -671,178 +665,8 @@ footer .footer-inner{position:relative;z-index:1}
 .cursor-dot.on-interactive{width:22px;height:22px;background:transparent;border:1.5px solid var(--gold)}
 @media(hover:none){.cursor-dot,.cursor-glow{display:none}}
 
-/* ===== CONTACT — Redesigned section + Formspree form ===== */
-.contact-section{
-  --ac1:var(--gold);--ac2:var(--gold2);--ac3:var(--gold3);
-  text-align:left;
-  padding:90px 0 100px;
-  background:
-    radial-gradient(ellipse 55% 45% at 12% 18%,oklch(78% .16 82/.09),transparent 60%),
-    radial-gradient(ellipse 50% 45% at 88% 85%,oklch(43% .09 82/.10),transparent 62%),
-    var(--deep);
-}
-.contact-section p{max-width:none;margin:0}
-.contact-grid{display:grid;grid-template-columns:1.05fr .95fr;gap:58px;align-items:center;position:relative;z-index:2}
-
-/* Left info column */
-.contact-section .contact-info .eyebrow{margin:0 0 16px;font-size:.68rem;color:var(--gold)}
-.contact-section .contact-info h2{
-  font:500 clamp(2.2rem,3.8vw,3.5rem)/1.02 var(--serif);
-  letter-spacing:-.03em;margin:0 0 18px;text-align:left;
-}
-.contact-section .contact-info .contact-lead{color:var(--muted);font-size:.92rem;line-height:1.75;max-width:46ch;margin:0 0 22px}
-.contact-section .cta-availability{margin:0 0 30px;border-color:oklch(78% .16 82/.32);background:oklch(78% .16 82/.06);color:oklch(84% .13 82)}
-.contact-section .cta-availability::before{background:var(--gold);box-shadow:0 0 8px oklch(78% .16 82/.8)}
-
-.contact-channels{list-style:none;margin:0 0 28px;padding:0;display:grid;gap:10px}
-.channel{display:flex;align-items:center;gap:14px;padding:13px 16px;border-radius:14px;border:1px solid oklch(27% .04 75/.45);background:oklch(12% .02 75/.4);transition:background .3s,border-color .3s,transform .3s var(--ease)}
-a.channel:hover{background:oklch(78% .16 82/.06);border-color:oklch(78% .16 82/.28);transform:translateX(4px)}
-.channel-icon{flex-shrink:0;width:42px;height:42px;display:grid;place-items:center;border-radius:11px;background:oklch(78% .16 82/.09);border:1px solid oklch(78% .16 82/.18);color:var(--gold)}
-.channel-icon svg{width:19px;height:19px}
-.channel-meta{display:grid;gap:2px;min-width:0}
-.channel-label{font-size:.6rem;font-weight:700;letter-spacing:.16em;text-transform:uppercase;color:var(--dim)}
-.channel-value{font-size:.86rem;color:var(--white);letter-spacing:.01em;word-break:break-word}
-.contact-trust{display:flex;flex-wrap:wrap;gap:10px 22px}
-.contact-trust span{display:inline-flex;align-items:center;gap:8px;font-size:.68rem;color:var(--muted);letter-spacing:.04em}
-.contact-trust i{color:var(--gold);font-style:normal;font-size:.7rem}
-
-/* Right form card */
-.contact-form-card{
-  position:relative;
-  padding:34px 32px 30px;
-  border-radius:22px;
-  background:linear-gradient(170deg,oklch(14% .025 75/.94),oklch(8% .015 75/.97));
-  border:1px solid oklch(30% .05 82/.42);
-  box-shadow:0 28px 70px oklch(0% 0 0/.5),0 0 50px oklch(78% .16 82/.07),inset 0 1px 0 oklch(100% 0 0/.04);
-  overflow:hidden;
-}
-.contact-form-card::before{content:'';position:absolute;inset:0;border-radius:inherit;padding:1px;background:conic-gradient(from var(--border-angle),var(--gold3),transparent 28%,var(--gold) 50%,transparent 72%,var(--gold3));-webkit-mask:linear-gradient(#fff 0 0) content-box,linear-gradient(#fff 0 0);mask:linear-gradient(#fff 0 0) content-box,linear-gradient(#fff 0 0);-webkit-mask-composite:xor;mask-composite:exclude;animation:borderSpin 6s linear infinite;opacity:.5;pointer-events:none}
-.contact-form-card::after{content:'';position:absolute;inset:0;border-radius:inherit;background:radial-gradient(ellipse at 50% 0%,oklch(78% .16 82/.09),transparent 60%);pointer-events:none}
-.contact-form-card>*{position:relative;z-index:1}
-.contact-section .cfc-head p{color:var(--muted);font-size:.82rem;line-height:1.6;margin:0}
-.cfc-head{margin-bottom:24px}
-.cfc-head h3{font:500 1.7rem/1.1 var(--serif);color:var(--white);margin:0 0 8px;letter-spacing:-.01em}
-.cfc-meter{position:relative;height:2px;border-radius:2px;margin-top:20px;background:oklch(30% .04 75/.4);overflow:hidden}
-.cfc-meter-fill{position:absolute;left:0;top:0;bottom:0;width:0;border-radius:2px;background:linear-gradient(90deg,var(--gold3),var(--gold));box-shadow:0 0 10px oklch(78% .16 82/.6);transition:width .55s var(--ease)}
-
-.contact-form{display:grid;gap:16px}
-.cf-row-2{display:grid;grid-template-columns:1fr 1fr;gap:14px}
-.cf-field{display:grid;gap:8px;min-width:0}
-.cf-field label{font-size:.64rem;font-weight:700;letter-spacing:.16em;text-transform:uppercase;color:var(--muted);transition:color .25s var(--ease)}
-.cf-opt{
-  display:inline-block;
-  margin-left:7px;
-  padding:2px 8px 3px;
-  border-radius:999px;
-  border:1px solid oklch(78% .16 82/.3);
-  background:oklch(78% .16 82/.09);
-  color:oklch(86% .13 82);
-  font-size:.55rem;
-  font-weight:700;
-  letter-spacing:.1em;
-  line-height:1.4;
-  vertical-align:middle;
-  white-space:nowrap;
-}
-.cf-field input,.cf-field select,.cf-field textarea{
-  width:100%;
-  background:linear-gradient(180deg,oklch(11% .016 75/.92),oklch(8% .014 75/.96));
-  border:1px solid oklch(28% .04 75/.8);
-  border-radius:13px;
-  color:var(--white);
-  font:500 .9rem/1.4 var(--sans);
-  letter-spacing:.01em;
-  padding:13px 15px;
-  box-shadow:inset 0 1px 0 oklch(100% 0 0/.035),0 1px 2px oklch(0% 0 0/.25);
-  transition:border-color .25s var(--ease),box-shadow .3s var(--ease),background .25s var(--ease);
-}
-.cf-field textarea{resize:vertical;min-height:110px;line-height:1.6}
-.cf-field.is-filled label{color:oklch(78% .05 82)}
-.cf-field.is-filled input,.cf-field.is-filled select,.cf-field.is-filled textarea{border-color:oklch(40% .06 82/.55)}
-.cf-field input:hover,.cf-field select:hover,.cf-field textarea:hover{border-color:oklch(42% .06 75)}
-.cf-field input:focus,.cf-field select:focus,.cf-field textarea:focus{outline:none;border-color:var(--gold2);background:linear-gradient(180deg,oklch(12% .018 75/.96),oklch(9% .014 75/.98));box-shadow:0 0 0 3px oklch(78% .16 82/.1),0 0 22px oklch(78% .16 82/.13),inset 0 1px 0 oklch(100% 0 0/.06)}
-.cf-field:focus-within label{color:var(--gold)}
-.cf-field select{appearance:none;-webkit-appearance:none;cursor:pointer;padding-right:42px}
-.cf-field select option{background-color:var(--deep);color:var(--white)}
-.cf-select{position:relative}
-.cf-select::after{content:'';position:absolute;right:15px;top:50%;width:8px;height:8px;border-right:1.5px solid var(--gold2);border-bottom:1.5px solid var(--gold2);transform:translateY(-70%) rotate(45deg);pointer-events:none;transition:border-color .25s}
-.cf-field:focus-within .cf-select::after{border-color:var(--gold)}
-.cf-field input:-webkit-autofill{-webkit-box-shadow:0 0 0 1000px oklch(11% .016 75) inset;-webkit-text-fill-color:var(--white);transition:background-color 9999s ease-in-out 0s}
-.contact-form-card:focus-within::before{opacity:.85}
-
-.hp-field{position:absolute!important;left:-9999px!important;width:1px;height:1px;opacity:0;pointer-events:none}
-
-.cf-submit{
-  position:relative;display:inline-flex;align-items:center;justify-content:center;gap:11px;
-  min-height:52px;width:100%;margin-top:4px;
-  border-radius:999px;border:1px solid var(--gold);
-  background:linear-gradient(135deg,var(--gold),var(--gold2));
-  color:var(--black);
-  font-size:.74rem;font-weight:700;letter-spacing:.14em;text-transform:uppercase;
-  cursor:pointer;overflow:hidden;
-  transition:transform .25s var(--ease),box-shadow .25s var(--ease),filter .25s;
-}
-.cf-submit:hover{transform:translateY(-2px);box-shadow:0 14px 34px oklch(78% .16 82/.28);filter:brightness(1.04)}
-.cf-submit:active{transform:translateY(0)}
-.cf-submit:disabled{cursor:wait;opacity:.85;transform:none;box-shadow:none}
-.cf-btn-arrow{width:16px;height:16px;transition:transform .25s var(--ease)}
-.cf-submit:hover .cf-btn-arrow{transform:translateX(3px)}
-.cf-spinner{display:none;width:17px;height:17px;border-radius:50%;border:2px solid oklch(20% .03 75/.35);border-top-color:var(--black);animation:cfSpin .7s linear infinite}
-.cf-submit.loading .cf-btn-arrow{display:none}
-.cf-submit.loading .cf-spinner{display:inline-block}
-@keyframes cfSpin{to{transform:rotate(360deg)}}
-
-.contact-section .contact-form .cf-status{min-height:18px;margin:2px 0 0;font-size:.74rem;line-height:1.5;text-align:center;color:var(--dim)}
-.contact-section .cf-status.error{color:#e7a3a3}
-.contact-section .cf-status.success{color:oklch(78% .16 150)}
-
-.cf-success{position:relative;text-align:center;padding:34px 14px 22px;display:grid;justify-items:center;gap:8px;overflow:hidden}
-.cf-success[hidden],.contact-form[hidden]{display:none!important}
-.cf-success-stage{position:relative;width:120px;height:120px;display:grid;place-items:center;margin-bottom:16px}
-.cf-aurora{position:absolute;inset:-32%;border-radius:50%;background:radial-gradient(circle at 50% 50%,oklch(78% .16 82/.22),transparent 62%);filter:blur(6px);animation:cfAurora 3.8s ease-in-out infinite}
-@keyframes cfAurora{0%,100%{opacity:.55;transform:scale(.92)}50%{opacity:1;transform:scale(1.08)}}
-.cf-sonar{position:absolute;inset:14px;border-radius:50%;border:1px solid oklch(78% .16 82/.5);animation:cfSonar 2.8s cubic-bezier(.16,1,.3,1) infinite}
-.cf-sonar-2{animation-delay:1.4s}
-@keyframes cfSonar{0%{transform:scale(.55);opacity:.7}80%{opacity:0}100%{transform:scale(1.45);opacity:0}}
-.cf-medal{position:relative;width:86px;height:86px;display:grid;place-items:center;border-radius:50%;background:radial-gradient(circle at 50% 32%,oklch(78% .16 82/.26),oklch(78% .16 82/.05) 72%);border:1px solid oklch(78% .16 82/.45);box-shadow:0 0 44px oklch(78% .16 82/.28),inset 0 1px 0 oklch(100% 0 0/.14);animation:cfMedalPop .65s var(--spring) both}
-@keyframes cfMedalPop{0%{transform:scale(.35);opacity:0}65%{transform:scale(1.08);opacity:1}100%{transform:scale(1)}}
-.cf-medal svg{width:46px;height:46px;overflow:visible}
-.cf-draw-circle{stroke:var(--gold);stroke-width:2;stroke-linecap:round;stroke-dasharray:100;stroke-dashoffset:100;animation:cfDrawCircle .8s var(--ease) .15s forwards}
-.cf-draw-tick{stroke:var(--gold);stroke-width:3.4;stroke-linecap:round;stroke-linejoin:round;stroke-dasharray:100;stroke-dashoffset:100;animation:cfDrawTick .45s var(--ease) .75s forwards}
-@keyframes cfDrawCircle{to{stroke-dashoffset:0}}
-@keyframes cfDrawTick{to{stroke-dashoffset:0}}
-.cf-spark{position:absolute;left:50%;top:50%;width:3px;height:3px;margin:-1.5px 0 0 -1.5px;border-radius:50%;background:var(--gold);box-shadow:0 0 7px oklch(78% .16 82/.85);opacity:0;animation:cfSpark 1.4s cubic-bezier(.2,.7,.3,1) .6s both}
-@keyframes cfSpark{0%{opacity:0;transform:rotate(var(--r,0deg)) translateY(0) scale(.4)}18%{opacity:1}100%{opacity:0;transform:rotate(var(--r,0deg)) translateY(-52px) scale(.85)}}
-.cf-success-title{font:500 clamp(1.8rem,4.4vw,2.3rem)/1.03 var(--serif);letter-spacing:-.01em;margin:0;background:linear-gradient(100deg,var(--gold2),var(--gold),oklch(97% .04 90),var(--gold),var(--gold2));background-size:220% 100%;-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent;animation:cfTitleShimmer 4.5s linear infinite,cfRise .6s var(--ease) .35s both}
-@keyframes cfTitleShimmer{to{background-position:220% 0}}
-.contact-section .cf-success .cf-success-text{color:var(--muted);font-size:.9rem;line-height:1.8;max-width:38ch;margin:2px 0 4px;animation:cfRise .6s var(--ease) .5s both}
-.contact-section .cf-success-note{display:inline-flex;align-items:center;gap:8px;margin:2px 0 4px;font-size:.6rem;font-weight:700;letter-spacing:.18em;text-transform:uppercase;color:var(--gold2);opacity:.82;animation:cfRise .6s var(--ease) .65s both}
-.cf-live-dot{width:6px;height:6px;border-radius:50%;background:var(--gold);box-shadow:0 0 8px oklch(78% .16 82/.8);animation:cfDot 1.6s ease-in-out infinite}
-@keyframes cfDot{50%{opacity:.35;transform:scale(.7)}}
-.cf-success .cf-again{animation:cfRise .6s var(--ease) .8s both;margin-top:10px}
-@keyframes cfRise{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:none}}
-.cf-again{display:inline-flex;align-items:center;gap:8px;min-height:44px;padding:0 24px;border-radius:999px;border:1px solid var(--gold3);background:transparent;color:var(--gold);font-size:.68rem;font-weight:700;letter-spacing:.12em;text-transform:uppercase;cursor:pointer;transition:background .25s,color .25s,transform .25s var(--ease)}
-.cf-again:hover{background:var(--gold);color:var(--black);border-color:var(--gold);transform:translateY(-2px)}
-
-@media(max-width:980px){
-  .contact-grid{grid-template-columns:1fr;gap:44px;align-items:start}
-  .contact-info{max-width:620px}
-  .contact-form-card{max-width:620px;width:100%}
-}
-@media(max-width:680px){
-  .contact-section{padding:64px 0 72px}
-  .contact-grid{gap:36px}
-  .contact-section .contact-info h2{font-size:clamp(2rem,8vw,2.8rem)}
-  .contact-form-card{padding:26px 20px 24px;border-radius:20px}
-  .cf-row-2{grid-template-columns:1fr;gap:16px}
-  .channel{padding:12px 14px}
-  .contact-trust{gap:8px 18px}
-}
-@media(max-width:420px){
-  .contact-form-card{padding:24px 16px 20px}
-  .cfc-head h3{font-size:1.5rem}
-}
 </style>
+<link rel="stylesheet" href="contact-form.css">
 </head>
 <body class="loading">
 
@@ -1189,7 +1013,7 @@ a.channel:hover{background:oklch(78% .16 82/.06);border-color:oklch(78% .16 82/.
       <article class="project-card-new">
         <div class="preview-area">
           <div class="preview-shine"></div>
-          <img class="preview-img" src="zyppyn.png" alt="Zyppyn" onerror="this.style.display='none'">
+          <img class="preview-img" src="zyppyn.png" alt="Zyppyn">
         </div>
         <div class="card-body">
           <p class="eyebrow">Product / Digital</p>
@@ -1246,12 +1070,28 @@ a.channel:hover{background:oklch(78% .16 82/.06);border-color:oklch(78% .16 82/.
   </div>
   <div class="testimonial-marquee" id="testimonialMarquee">
     <div class="testimonial-track" id="testimonialTrack">
-      <article class="quote-card"><mark>"</mark><p>Aeternum Works transformed our vision into a powerful digital experience. Highly professional, creative and reliable team!</p><div class="by"><span class="avatar-ring"><span class="avatar-inner">R</span></span><span class="by-text"><strong>Rakesh Reddy</strong><span>Owner, RRK Foods</span></span></div></article>
-      <article class="quote-card"><mark>"</mark><p>Their attention to detail and design sense is exceptional. Our website not only looks stunning but also performs incredibly well.</p><div class="by"><span class="avatar-ring"><span class="avatar-inner">A</span></span><span class="by-text"><strong>Arun Kumar</strong><span>Event Lead, TechYuva</span></span></div></article>
-      <article class="quote-card"><mark>"</mark><p>From branding to development, everything was delivered beyond our expectations. Truly a premium experience!</p><div class="by"><span class="avatar-ring"><span class="avatar-inner">V</span></span><span class="by-text"><strong>Vamsi Krishna</strong><span>Founder, Fintact Labs</span></span></div></article>
-      <article class="quote-card"><mark>"</mark><p>Aeternum Works transformed our vision into a powerful digital experience. Highly professional, creative and reliable team!</p><div class="by"><span class="avatar-ring"><span class="avatar-inner">R</span></span><span class="by-text"><strong>Rakesh Reddy</strong><span>Owner, RRK Foods</span></span></div></article>
-      <article class="quote-card"><mark>"</mark><p>Their attention to detail and design sense is exceptional. Our website not only looks stunning but also performs incredibly well.</p><div class="by"><span class="avatar-ring"><span class="avatar-inner">A</span></span><span class="by-text"><strong>Arun Kumar</strong><span>Event Lead, TechYuva</span></span></div></article>
-      <article class="quote-card"><mark>"</mark><p>From branding to development, everything was delivered beyond our expectations. Truly a premium experience!</p><div class="by"><span class="avatar-ring"><span class="avatar-inner">V</span></span><span class="by-text"><strong>Vamsi Krishna</strong><span>Founder, Fintact Labs</span></span></div></article>
+      <div class="t-group">
+        <article class="quote-card"><mark>"</mark><p>Aeternum Works transformed our vision into a powerful digital experience. Highly professional, creative and reliable team!</p><div class="by"><span class="avatar-ring"><span class="avatar-inner">R</span></span><span class="by-text"><strong>Rakesh Reddy</strong><span>Owner, RRK Foods</span></span></div></article>
+        <article class="quote-card"><mark>"</mark><p>Their attention to detail and design sense is exceptional. Our website not only looks stunning but also performs incredibly well.</p><div class="by"><span class="avatar-ring"><span class="avatar-inner">A</span></span><span class="by-text"><strong>Arun Kumar</strong><span>Event Lead, TechYuva</span></span></div></article>
+        <article class="quote-card"><mark>"</mark><p>From branding to development, everything was delivered beyond our expectations. Truly a premium experience!</p><div class="by"><span class="avatar-ring"><span class="avatar-inner">V</span></span><span class="by-text"><strong>Vamsi Krishna</strong><span>Founder, Fintact Labs</span></span></div></article>
+        <article class="quote-card"><mark>"</mark><p>Aeternum Works transformed our vision into a powerful digital experience. Highly professional, creative and reliable team!</p><div class="by"><span class="avatar-ring"><span class="avatar-inner">R</span></span><span class="by-text"><strong>Rakesh Reddy</strong><span>Owner, RRK Foods</span></span></div></article>
+        <article class="quote-card"><mark>"</mark><p>Their attention to detail and design sense is exceptional. Our website not only looks stunning but also performs incredibly well.</p><div class="by"><span class="avatar-ring"><span class="avatar-inner">A</span></span><span class="by-text"><strong>Arun Kumar</strong><span>Event Lead, TechYuva</span></span></div></article>
+        <article class="quote-card"><mark>"</mark><p>From branding to development, everything was delivered beyond our expectations. Truly a premium experience!</p><div class="by"><span class="avatar-ring"><span class="avatar-inner">V</span></span><span class="by-text"><strong>Vamsi Krishna</strong><span>Founder, Fintact Labs</span></span></div></article>
+        <article class="quote-card"><mark>"</mark><p>Aeternum Works transformed our vision into a powerful digital experience. Highly professional, creative and reliable team!</p><div class="by"><span class="avatar-ring"><span class="avatar-inner">R</span></span><span class="by-text"><strong>Rakesh Reddy</strong><span>Owner, RRK Foods</span></span></div></article>
+        <article class="quote-card"><mark>"</mark><p>Their attention to detail and design sense is exceptional. Our website not only looks stunning but also performs incredibly well.</p><div class="by"><span class="avatar-ring"><span class="avatar-inner">A</span></span><span class="by-text"><strong>Arun Kumar</strong><span>Event Lead, TechYuva</span></span></div></article>
+        <article class="quote-card"><mark>"</mark><p>From branding to development, everything was delivered beyond our expectations. Truly a premium experience!</p><div class="by"><span class="avatar-ring"><span class="avatar-inner">V</span></span><span class="by-text"><strong>Vamsi Krishna</strong><span>Founder, Fintact Labs</span></span></div></article>
+      </div>
+      <div class="t-group" aria-hidden="true">
+        <article class="quote-card"><mark>"</mark><p>Aeternum Works transformed our vision into a powerful digital experience. Highly professional, creative and reliable team!</p><div class="by"><span class="avatar-ring"><span class="avatar-inner">R</span></span><span class="by-text"><strong>Rakesh Reddy</strong><span>Owner, RRK Foods</span></span></div></article>
+        <article class="quote-card"><mark>"</mark><p>Their attention to detail and design sense is exceptional. Our website not only looks stunning but also performs incredibly well.</p><div class="by"><span class="avatar-ring"><span class="avatar-inner">A</span></span><span class="by-text"><strong>Arun Kumar</strong><span>Event Lead, TechYuva</span></span></div></article>
+        <article class="quote-card"><mark>"</mark><p>From branding to development, everything was delivered beyond our expectations. Truly a premium experience!</p><div class="by"><span class="avatar-ring"><span class="avatar-inner">V</span></span><span class="by-text"><strong>Vamsi Krishna</strong><span>Founder, Fintact Labs</span></span></div></article>
+        <article class="quote-card"><mark>"</mark><p>Aeternum Works transformed our vision into a powerful digital experience. Highly professional, creative and reliable team!</p><div class="by"><span class="avatar-ring"><span class="avatar-inner">R</span></span><span class="by-text"><strong>Rakesh Reddy</strong><span>Owner, RRK Foods</span></span></div></article>
+        <article class="quote-card"><mark>"</mark><p>Their attention to detail and design sense is exceptional. Our website not only looks stunning but also performs incredibly well.</p><div class="by"><span class="avatar-ring"><span class="avatar-inner">A</span></span><span class="by-text"><strong>Arun Kumar</strong><span>Event Lead, TechYuva</span></span></div></article>
+        <article class="quote-card"><mark>"</mark><p>From branding to development, everything was delivered beyond our expectations. Truly a premium experience!</p><div class="by"><span class="avatar-ring"><span class="avatar-inner">V</span></span><span class="by-text"><strong>Vamsi Krishna</strong><span>Founder, Fintact Labs</span></span></div></article>
+        <article class="quote-card"><mark>"</mark><p>Aeternum Works transformed our vision into a powerful digital experience. Highly professional, creative and reliable team!</p><div class="by"><span class="avatar-ring"><span class="avatar-inner">R</span></span><span class="by-text"><strong>Rakesh Reddy</strong><span>Owner, RRK Foods</span></span></div></article>
+        <article class="quote-card"><mark>"</mark><p>Their attention to detail and design sense is exceptional. Our website not only looks stunning but also performs incredibly well.</p><div class="by"><span class="avatar-ring"><span class="avatar-inner">A</span></span><span class="by-text"><strong>Arun Kumar</strong><span>Event Lead, TechYuva</span></span></div></article>
+        <article class="quote-card"><mark>"</mark><p>From branding to development, everything was delivered beyond our expectations. Truly a premium experience!</p><div class="by"><span class="avatar-ring"><span class="avatar-inner">V</span></span><span class="by-text"><strong>Vamsi Krishna</strong><span>Founder, Fintact Labs</span></span></div></article>
+      </div>
     </div>
   </div>
 </section>
@@ -1341,93 +1181,96 @@ a.channel:hover{background:oklch(78% .16 82/.06);border-color:oklch(78% .16 82/.
 <div class="section-divider" aria-hidden="true"></div>
 
 <!-- ===== CONTACT ===== -->
-<section class="cta contact-section reveal" data-reveal="scale-in" id="contact">
+<section class="aecf-section aecf-dark reveal" data-reveal="scale-in" id="contact">
   <canvas class="ambient-canvas" id="ctaCanvas"></canvas>
-  <div class="wrap">
-    <div class="contact-grid">
+  <div class="aecf-wrap">
+    <div class="aecf-grid">
 
-      <div class="contact-info">
-        <p class="eyebrow">Contact us</p>
-        <h2>Let's build something <em>extraordinary</em></h2>
-        <p class="contact-lead">Tell us about your project and we'll get back within one business day. Prefer a quicker chat? Reach us directly through the channels below.</p>
+      <div class="aecf-copy">
+        <p class="aecf-eyebrow">Contact us</p>
+        <h2 class="aecf-heading">Let's build something <em>extraordinary</em></h2>
+        <p class="aecf-lead">Tell us about your project and we'll come back within one business day. Prefer a quicker chat? Reach us directly through any of these.</p>
 
-        <div class="cta-availability">Currently accepting projects · 2 slots open this quarter</div>
+        <div class="aecf-avail"><span class="aecf-dot"></span>Currently accepting projects · 2 slots open this quarter</div>
 
-        <ul class="contact-channels">
+        <ul class="aecf-channels">
           <li>
-            <a class="channel" href="mailto:contact@aeternumworks.in">
-              <span class="channel-icon" aria-hidden="true">
+            <a class="aecf-channel" href="mailto:contact@aeternumworks.in">
+              <span class="aecf-channel-icon" aria-hidden="true">
                 <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3 7 9 6 9-6"/></svg>
               </span>
-              <span class="channel-meta">
-                <span class="channel-label">Email us</span>
-                <span class="channel-value">contact@aeternumworks.in</span>
+              <span class="aecf-channel-meta">
+                <span class="aecf-channel-label">Email us</span>
+                <span class="aecf-channel-value">contact@aeternumworks.in</span>
               </span>
+              <span class="aecf-channel-arrow" aria-hidden="true">↗</span>
             </a>
           </li>
           <li>
-            <a class="channel" href="https://wa.me/919640248157?text=Hi%20Aeternum%2C%20I%27m%20interested%20in%20your%20services." target="_blank" rel="noopener">
-              <span class="channel-icon" aria-hidden="true">
+            <a class="aecf-channel" href="https://wa.me/919640248157?text=Hi%20Aeternum%2C%20I%27m%20interested%20in%20your%20services." target="_blank" rel="noopener">
+              <span class="aecf-channel-icon" aria-hidden="true">
                 <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.1 4.2 2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.1.9.3 1.8.6 2.6a2 2 0 0 1-.5 2.1L8 9.6a16 16 0 0 0 6 6l1.2-1.2a2 2 0 0 1 2.1-.5c.8.3 1.7.5 2.6.6a2 2 0 0 1 1.7 2Z"/></svg>
               </span>
-              <span class="channel-meta">
-                <span class="channel-label">Call / WhatsApp</span>
-                <span class="channel-value">+91 96402 48157</span>
+              <span class="aecf-channel-meta">
+                <span class="aecf-channel-label">Call / WhatsApp</span>
+                <span class="aecf-channel-value">+91 96402 48157</span>
               </span>
+              <span class="aecf-channel-arrow" aria-hidden="true">↗</span>
             </a>
           </li>
           <li>
-            <div class="channel">
-              <span class="channel-icon" aria-hidden="true">
+            <div class="aecf-channel">
+              <span class="aecf-channel-icon" aria-hidden="true">
                 <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M12 21s-7-5.6-7-11a7 7 0 0 1 14 0c0 5.4-7 11-7 11Z"/><circle cx="12" cy="10" r="2.5"/></svg>
               </span>
-              <span class="channel-meta">
-                <span class="channel-label">Studio</span>
-                <span class="channel-value">India · Working worldwide</span>
+              <span class="aecf-channel-meta">
+                <span class="aecf-channel-label">Studio</span>
+                <span class="aecf-channel-value">India · Working worldwide</span>
               </span>
             </div>
           </li>
         </ul>
 
-        <div class="contact-trust">
+        <div class="aecf-trust">
           <span><i>✦</i> Free consultation</span>
           <span><i>✦</i> Milestone payments</span>
           <span><i>✦</i> NDA available</span>
         </div>
       </div>
 
-      <div class="contact-form-card">
-        <div class="cfc-head">
+      <div class="aecf-card">
+        <div class="aecf-card-head">
+          <span class="aecf-badge">Project brief</span>
           <h3>Start your project</h3>
           <p>Share a few details and we'll take it from there.</p>
-          <div class="cfc-meter" aria-hidden="true"><span class="cfc-meter-fill" id="cfMeterFill"></span></div>
+          <div class="aecf-meter" aria-hidden="true"><span class="aecf-meter-fill"></span></div>
         </div>
 
-        <form class="contact-form" id="contactForm" action="https://formspree.io/f/xdezeyke" method="POST">
+        <form class="aecf-form" data-aecf-form action="https://formspree.io/f/xdezeyke" method="POST">
           <input type="hidden" name="_subject" value="New project inquiry — Aeternum Works">
-          <input type="text" name="_gotcha" class="hp-field" tabindex="-1" autocomplete="off" aria-hidden="true">
+          <input type="text" name="_gotcha" class="aecf-hp" tabindex="-1" autocomplete="off" aria-hidden="true">
 
-          <div class="cf-field">
-            <label for="cf-name">Full name</label>
-            <input id="cf-name" name="name" type="text" required autocomplete="name">
+          <div class="aecf-field">
+            <label class="aecf-label" for="aecf-name">Full name</label>
+            <input id="aecf-name" name="name" type="text" required autocomplete="name">
           </div>
 
-          <div class="cf-row-2">
-            <div class="cf-field">
-              <label for="cf-email">Email</label>
-              <input id="cf-email" name="email" type="email" required autocomplete="email">
+          <div class="aecf-row">
+            <div class="aecf-field">
+              <label class="aecf-label" for="aecf-email">Email</label>
+              <input id="aecf-email" name="email" type="email" required autocomplete="email">
             </div>
-            <div class="cf-field">
-              <label for="cf-phone">Phone <span class="cf-opt">optional</span></label>
-              <input id="cf-phone" name="phone" type="tel" autocomplete="tel">
+            <div class="aecf-field">
+              <label class="aecf-label" for="aecf-phone">Phone <span class="aecf-opt">optional</span></label>
+              <input id="aecf-phone" name="phone" type="tel" autocomplete="tel">
             </div>
           </div>
 
-          <div class="cf-row-2">
-            <div class="cf-field">
-              <label for="cf-service">Service needed</label>
-              <div class="cf-select">
-                <select id="cf-service" name="service" required>
+          <div class="aecf-row">
+            <div class="aecf-field">
+              <label class="aecf-label" for="aecf-service">Service needed</label>
+              <div class="aecf-select">
+                <select id="aecf-service" name="service" required>
                   <option value="" selected disabled>Select a service</option>
                   <option>Website Design</option>
                   <option>Web Development</option>
@@ -1436,12 +1279,13 @@ a.channel:hover{background:oklch(78% .16 82/.06);border-color:oklch(78% .16 82/.
                   <option>AI Solutions</option>
                   <option>Something else</option>
                 </select>
+                <svg class="aecf-chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg>
               </div>
             </div>
-            <div class="cf-field">
-              <label for="cf-budget">Budget <span class="cf-opt">optional</span></label>
-              <div class="cf-select">
-                <select id="cf-budget" name="budget">
+            <div class="aecf-field">
+              <label class="aecf-label" for="aecf-budget">Budget <span class="aecf-opt">optional</span></label>
+              <div class="aecf-select">
+                <select id="aecf-budget" name="budget">
                   <option value="" selected disabled>Select range</option>
                   <option>Under ₹25,000</option>
                   <option>₹25,000 – ₹75,000</option>
@@ -1449,48 +1293,49 @@ a.channel:hover{background:oklch(78% .16 82/.06);border-color:oklch(78% .16 82/.
                   <option>₹2,00,000+</option>
                   <option>Not sure yet</option>
                 </select>
+                <svg class="aecf-chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg>
               </div>
             </div>
           </div>
 
-          <div class="cf-field">
-            <label for="cf-message">Project details <span class="cf-opt">optional</span></label>
-            <textarea id="cf-message" name="message" rows="5"></textarea>
+          <div class="aecf-field">
+            <label class="aecf-label" for="aecf-message">Project details <span class="aecf-opt">optional</span></label>
+            <textarea id="aecf-message" name="message" rows="4"></textarea>
           </div>
 
-          <button type="submit" class="cf-submit" id="cfSubmit">
-            <span class="cf-btn-label">Send message</span>
-            <svg class="cf-btn-arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
-            <span class="cf-spinner" aria-hidden="true"></span>
+          <button type="submit" class="aecf-submit">
+            <span class="aecf-btn-label">Send inquiry</span>
+            <svg class="aecf-btn-arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
+            <span class="aecf-spinner" aria-hidden="true"></span>
           </button>
 
-          <p class="cf-status" id="cfStatus" role="status" aria-live="polite"></p>
+          <p class="aecf-statusline" role="status" aria-live="polite"></p>
         </form>
 
-        <div class="cf-success" id="cfSuccess" hidden>
-          <div class="cf-success-stage" aria-hidden="true">
-            <span class="cf-aurora"></span>
-            <span class="cf-sonar cf-sonar-1"></span>
-            <span class="cf-sonar cf-sonar-2"></span>
-            <span class="cf-spark" style="--r:0deg"></span>
-            <span class="cf-spark" style="--r:45deg"></span>
-            <span class="cf-spark" style="--r:90deg"></span>
-            <span class="cf-spark" style="--r:135deg"></span>
-            <span class="cf-spark" style="--r:180deg"></span>
-            <span class="cf-spark" style="--r:225deg"></span>
-            <span class="cf-spark" style="--r:270deg"></span>
-            <span class="cf-spark" style="--r:315deg"></span>
-            <div class="cf-medal">
+        <div class="aecf-success" hidden>
+          <div class="aecf-success-stage" aria-hidden="true">
+            <span class="aecf-aurora"></span>
+            <span class="aecf-sonar aecf-sonar-1"></span>
+            <span class="aecf-sonar aecf-sonar-2"></span>
+            <span class="aecf-spark" style="--r:0deg"></span>
+            <span class="aecf-spark" style="--r:45deg"></span>
+            <span class="aecf-spark" style="--r:90deg"></span>
+            <span class="aecf-spark" style="--r:135deg"></span>
+            <span class="aecf-spark" style="--r:180deg"></span>
+            <span class="aecf-spark" style="--r:225deg"></span>
+            <span class="aecf-spark" style="--r:270deg"></span>
+            <span class="aecf-spark" style="--r:315deg"></span>
+            <div class="aecf-medal">
               <svg viewBox="0 0 52 52" fill="none">
-                <circle class="cf-draw-circle" cx="26" cy="26" r="24" pathLength="100"/>
-                <path class="cf-draw-tick" d="M15 27.5l7.5 7.5L37 20" pathLength="100"/>
+                <circle class="aecf-draw-circle" cx="26" cy="26" r="24" pathLength="100"/>
+                <path class="aecf-draw-tick" d="M15 27.5l7.5 7.5L37 20" pathLength="100"/>
               </svg>
             </div>
           </div>
-          <h3 class="cf-success-title">Message received</h3>
-          <p class="cf-success-text">Thank you for reaching out. Your project is now with our team, and we'll be in touch within one business day.</p>
-          <p class="cf-success-note"><span class="cf-live-dot"></span> Inquiry received · Aeternum Works</p>
-          <button type="button" class="cf-again" id="cfAgain">Send another message</button>
+          <h3 class="aecf-success-title">Message received</h3>
+          <p class="aecf-success-text">Thank you for reaching out. Your project is now with our team, and we'll be in touch within one business day.</p>
+          <p class="aecf-success-note"><span class="aecf-live-dot"></span> Inquiry received · Aeternum Works</p>
+          <button type="button" class="aecf-again">Send another message</button>
         </div>
       </div>
 
@@ -2132,8 +1977,11 @@ doc.querySelectorAll('.service-card').forEach(function(card){
   var marquee=doc.getElementById('testimonialMarquee');
   var track=doc.getElementById('testimonialTrack');
   if(!marquee||!track) return;
-  marquee.addEventListener('mouseenter',function(){track.classList.add('paused')});
-  marquee.addEventListener('mouseleave',function(){track.classList.remove('paused')});
+  var canHover=window.matchMedia&&window.matchMedia('(hover:hover) and (pointer:fine)').matches;
+  if(canHover){
+    marquee.addEventListener('mouseenter',function(){track.classList.add('paused')});
+    marquee.addEventListener('mouseleave',function(){track.classList.remove('paused')});
+  }
 
   // tilt on individual cards
   track.querySelectorAll('.quote-card').forEach(function(card){
@@ -2221,87 +2069,6 @@ doc.querySelectorAll('.principle-card').forEach(function(c){principleObserver.ob
 })();
 </script>
 
-<script>
-// ===== CONTACT FORM — Formspree AJAX =====
-(function(){
-  var form=document.getElementById('contactForm');
-  if(!form) return;
-  var statusEl=document.getElementById('cfStatus');
-  var submitBtn=document.getElementById('cfSubmit');
-  var labelEl=submitBtn?submitBtn.querySelector('.cf-btn-label'):null;
-  var successBox=document.getElementById('cfSuccess');
-  var againBtn=document.getElementById('cfAgain');
-  var meterFill=document.getElementById('cfMeterFill');
-  var defaultLabel=labelEl?labelEl.textContent:'';
-
-  function setStatus(msg,type){
-    if(!statusEl) return;
-    statusEl.textContent=msg||'';
-    statusEl.className='cf-status'+(type?' '+type:'');
-  }
-
-  function updateFormState(){
-    var fields=form.querySelectorAll('input,select,textarea');
-    var total=0,filled=0;
-    fields.forEach(function(el){
-      if(el.type==='hidden'||el.classList.contains('hp-field')) return;
-      total++;
-      var val=(el.value||'').trim();
-      var wrap=el.closest('.cf-field');
-      if(wrap) wrap.classList.toggle('is-filled',!!val);
-      if(val) filled++;
-    });
-    if(meterFill) meterFill.style.width=(total?Math.round(filled/total*100):0)+'%';
-  }
-
-  form.addEventListener('input',updateFormState);
-  form.addEventListener('change',updateFormState);
-
-  form.addEventListener('submit',function(e){
-    e.preventDefault();
-    if(submitBtn){submitBtn.classList.add('loading');submitBtn.disabled=true;}
-    if(labelEl) labelEl.textContent='Sending...';
-    setStatus('','');
-
-    fetch(form.action,{
-      method:'POST',
-      body:new FormData(form),
-      headers:{'Accept':'application/json'}
-    }).then(function(res){
-      if(res.ok){return res.json().catch(function(){return {};});}
-      return res.json().catch(function(){return {error:'Submission failed. Please try again.'};}).then(function(data){
-        var msg=(data&&data.error)||'Something went wrong. Please email us directly.';
-        var err=new Error(msg);
-        err.formError=true;
-        throw err;
-      });
-    }).then(function(){
-      form.reset();
-      updateFormState();
-      form.hidden=true;
-      if(successBox) successBox.hidden=false;
-      setStatus('','');
-    }).catch(function(err){
-      var msg=(err&&err.message)||'Something went wrong. Please try again.';
-      setStatus(msg,'error');
-    }).finally(function(){
-      if(submitBtn){submitBtn.classList.remove('loading');submitBtn.disabled=false;}
-      if(labelEl) labelEl.textContent=defaultLabel;
-    });
-  });
-
-  if(againBtn){
-    againBtn.addEventListener('click',function(){
-      if(successBox) successBox.hidden=true;
-      form.hidden=false;
-      updateFormState();
-      var name=document.getElementById('cf-name');
-      if(name) setTimeout(function(){name.focus();},60);
-    });
-  }
-
-  updateFormState();
-})();
-</script>
+<script src="contact-form.js"></script>
 </body>
 </html>

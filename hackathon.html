@@ -128,6 +128,7 @@ footer{position:relative;z-index:1;text-align:center;padding:20px;color:var(--mu
 
 @media(max-width:560px){.form-card{padding:28px 20px}.page-wrap{padding:10px 16px 60px}nav{padding:16px 24px}.hero-text h1{font-size:2rem}.hero-text p{font-size:.9rem}}
 </style>
+<link rel="stylesheet" href="contact-form.css">
 </head>
 <body>
 
@@ -245,6 +246,138 @@ footer{position:relative;z-index:1;text-align:center;padding:20px;color:var(--mu
   </div>
 
 </div>
+
+<!-- ===== CONTACT ===== -->
+<section class="aecf-section aecf-light" id="contact">
+  <div class="aecf-wrap">
+    <div class="aecf-grid">
+
+      <div class="aecf-copy">
+        <p class="aecf-eyebrow">Contact us</p>
+        <h2 class="aecf-heading">Questions about the <em>hackathon?</em></h2>
+        <p class="aecf-lead">Want to know what the team actually does, how the prize split works, or what happens after you sign up? Send us a note — we answer every message within one business day.</p>
+
+        <ul class="aecf-channels">
+          <li>
+            <a class="aecf-channel" href="mailto:contact@aeternumworks.in">
+              <span class="aecf-channel-icon" aria-hidden="true">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3 7 9 6 9-6"/></svg>
+              </span>
+              <span class="aecf-channel-meta">
+                <span class="aecf-channel-label">Email us</span>
+                <span class="aecf-channel-value">contact@aeternumworks.in</span>
+              </span>
+              <span class="aecf-channel-arrow" aria-hidden="true">↗</span>
+            </a>
+          </li>
+          <li>
+            <a class="aecf-channel" href="https://wa.me/919640248157?text=Hi%20Aeternum%2C%20I%27d%20like%20to%20know%20more%20about%20the%20hackathon." target="_blank" rel="noopener">
+              <span class="aecf-channel-icon" aria-hidden="true">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.1 4.2 2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.1.9.3 1.8.6 2.6a2 2 0 0 1-.5 2.1L8 9.6a16 16 0 0 0 6 6l1.2-1.2a2 2 0 0 1 2.1-.5c.8.3 1.7.5 2.6.6a2 2 0 0 1 1.7 2Z"/></svg>
+              </span>
+              <span class="aecf-channel-meta">
+                <span class="aecf-channel-label">Call / WhatsApp</span>
+                <span class="aecf-channel-value">+91 96402 48157</span>
+              </span>
+              <span class="aecf-channel-arrow" aria-hidden="true">↗</span>
+            </a>
+          </li>
+        </ul>
+
+        <div class="aecf-trust">
+          <span><i>✦</i> No skills needed</span>
+          <span><i>✦</i> 10% of the prize</span>
+          <span><i>✦</i> Reply within a day</span>
+        </div>
+      </div>
+
+      <div class="aecf-card">
+        <div class="aecf-card-head">
+          <span class="aecf-badge">Send a message</span>
+          <h3>Talk to the team</h3>
+          <p>Ask anything about the team, the event, or the prize split.</p>
+          <div class="aecf-meter" aria-hidden="true"><span class="aecf-meter-fill"></span></div>
+        </div>
+
+        <form class="aecf-form" data-aecf-form action="https://formspree.io/f/xdezeyke" method="POST">
+          <input type="hidden" name="_subject" value="New inquiry — Hackathon page">
+          <input type="hidden" name="_source" value="Hackathon page">
+          <input type="text" name="_gotcha" class="aecf-hp" tabindex="-1" autocomplete="off" aria-hidden="true">
+
+          <div class="aecf-field">
+            <label class="aecf-label" for="aecf-name">Full name</label>
+            <input id="aecf-name" name="name" type="text" required autocomplete="name">
+          </div>
+
+          <div class="aecf-row">
+            <div class="aecf-field">
+              <label class="aecf-label" for="aecf-email">Email</label>
+              <input id="aecf-email" name="email" type="email" required autocomplete="email">
+            </div>
+            <div class="aecf-field">
+              <label class="aecf-label" for="aecf-phone">Phone <span class="aecf-opt">optional</span></label>
+              <input id="aecf-phone" name="phone" type="tel" autocomplete="tel">
+            </div>
+          </div>
+
+          <div class="aecf-field">
+            <label class="aecf-label" for="aecf-service">This is about</label>
+            <div class="aecf-select">
+              <select id="aecf-service" name="service" required>
+                <option value="" selected disabled>Select a topic</option>
+                <option>The hackathon itself</option>
+                <option>What the team does</option>
+                <option>Prize split</option>
+                <option>Something else</option>
+              </select>
+              <svg class="aecf-chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg>
+            </div>
+          </div>
+
+          <div class="aecf-field">
+            <label class="aecf-label" for="aecf-message">Your message</label>
+            <textarea id="aecf-message" name="message" rows="4" required></textarea>
+          </div>
+
+          <button type="submit" class="aecf-submit">
+            <span class="aecf-btn-label">Send message</span>
+            <svg class="aecf-btn-arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
+            <span class="aecf-spinner" aria-hidden="true"></span>
+          </button>
+
+          <p class="aecf-statusline" role="status" aria-live="polite"></p>
+        </form>
+
+        <div class="aecf-success" hidden>
+          <div class="aecf-success-stage" aria-hidden="true">
+            <span class="aecf-aurora"></span>
+            <span class="aecf-sonar aecf-sonar-1"></span>
+            <span class="aecf-sonar aecf-sonar-2"></span>
+            <span class="aecf-spark" style="--r:0deg"></span>
+            <span class="aecf-spark" style="--r:45deg"></span>
+            <span class="aecf-spark" style="--r:90deg"></span>
+            <span class="aecf-spark" style="--r:135deg"></span>
+            <span class="aecf-spark" style="--r:180deg"></span>
+            <span class="aecf-spark" style="--r:225deg"></span>
+            <span class="aecf-spark" style="--r:270deg"></span>
+            <span class="aecf-spark" style="--r:315deg"></span>
+            <div class="aecf-medal">
+              <svg viewBox="0 0 52 52" fill="none">
+                <circle class="aecf-draw-circle" cx="26" cy="26" r="24" pathLength="100"/>
+                <path class="aecf-draw-tick" d="M15 27.5l7.5 7.5L37 20" pathLength="100"/>
+              </svg>
+            </div>
+          </div>
+          <h3 class="aecf-success-title">Message received</h3>
+          <p class="aecf-success-text">Thank you for reaching out. We'll get back to you within one business day.</p>
+          <p class="aecf-success-note"><span class="aecf-live-dot"></span> Inquiry received · Aeternum Works</p>
+          <button type="button" class="aecf-again">Send another message</button>
+        </div>
+      </div>
+
+    </div>
+  </div>
+</section>
 
 <footer>© 2026 Aeternum Works. Hackathon applications.</footer>
 
@@ -415,5 +548,6 @@ footer{position:relative;z-index:1;text-align:center;padding:20px;color:var(--mu
 
 })();
 </script>
+<script src="contact-form.js"></script>
 </body>
 </html>
