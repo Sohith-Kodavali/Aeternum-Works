@@ -243,6 +243,9 @@ delete from public.client_invoices where client_id = 'envirosystech';
 insert into public.client_invoices
   (client_id, invoice_no, title, period, amount, currency, status, issue_date, due_date, paid_at, notes, file_url)
 values
+  ('envirosystech','INV-2026-004','Final payment — project completion','Final balance · Project close-out',
+   300.00,'USD','paid','2026-12-20','2026-12-20','2026-12-20 21:00+05:30',
+   'Balance payment · $300.00 received · Project fully paid',null),
   ('envirosystech','INV-2026-003','Session 3 — Off-page SEO & handover','Session 3 · Week 5',
    350.00,'USD','paid','2026-11-28','2026-11-28','2026-11-28 22:09+05:30',
    'IMPS transfer · Ref #633222818045 · ₹32,334.00 received','envirosys/invoices/payment-28-nov.jpeg'),
