@@ -98,16 +98,16 @@ button:focus-visible,a:focus-visible,.cbtn:focus-visible,.gate-btn:focus-visible
 .projects-head h1{font:600 clamp(2rem,4vw,2.9rem)/1.05 var(--serif);letter-spacing:-.02em}
 .projects-head p{margin-top:10px;color:var(--muted);font-size:.82rem}
 .project-list{display:grid;gap:14px}
-.project-card{position:relative;display:flex;align-items:center;gap:18px;width:100%;padding:22px 24px;text-align:left;border:1px solid var(--softline);border-radius:18px;background:linear-gradient(180deg,oklch(11% .018 75/.92),oklch(8% .014 75/.94));transition:border-color .25s,transform .3s var(--spring),box-shadow .3s}
-.project-card:hover{border-color:var(--gold3);transform:translateY(-2px);box-shadow:0 18px 44px oklch(0% 0 0/.45)}
+.project-card{position:relative;display:flex;align-items:center;gap:18px;width:100%;padding:22px 24px;text-align:left;border:1px solid var(--softline);border-radius:18px;background:#fff;box-shadow:var(--shadow);transition:border-color .2s,box-shadow .2s,transform .2s}
+.project-card:hover{border-color:#d8cdb8;transform:translateY(-1px);box-shadow:0 14px 34px oklch(35% .05 75/.16)}
 .project-card:focus-visible{outline:2px solid var(--gold);outline-offset:3px}
 .project-card .pc-main{flex:1;min-width:0;display:block}
 .project-card h3{font:600 1.3rem/1.15 var(--serif);letter-spacing:-.01em;display:block}
 .project-card p{margin-top:6px;color:var(--muted);font-size:.76rem;line-height:1.5;display:block}
 .project-card .pc-arrow{flex-shrink:0;display:inline-flex;align-items:center;gap:8px;font:.6rem var(--mono);letter-spacing:.14em;text-transform:uppercase;color:var(--gold);white-space:nowrap;transition:transform .3s var(--ease)}
 .project-card:hover .pc-arrow{transform:translateX(3px)}
-.side-back{display:flex;align-items:center;gap:9px;width:100%;padding:11px 14px;margin-bottom:18px;border:1px solid var(--softline);border-radius:12px;font:.6rem var(--mono);letter-spacing:.14em;text-transform:uppercase;color:var(--muted);transition:color .2s,border-color .2s,background .2s}
-.side-back:hover{color:var(--gold);border-color:var(--gold3);background:oklch(78% .16 82/.05)}
+.side-back{display:flex;align-items:center;gap:9px;width:100%;padding:11px 14px;margin-bottom:18px;border:1px solid var(--softline);border-radius:12px;background:#fff;font:.6rem var(--mono);letter-spacing:.14em;text-transform:uppercase;color:var(--gold3);transition:color .2s,border-color .2s,background .2s}
+.side-back:hover{color:var(--gold);border-color:var(--gold3);background:#fdfaf3}
 @media(max-width:680px){
   .projects-wrap{width:calc(100% - 32px);padding:30px 0 60px}
   .project-card{padding:18px 16px;gap:14px;align-items:flex-start;flex-wrap:wrap}
