@@ -485,8 +485,7 @@ body{background:var(--black);color:var(--white)}
 
 /* Client workspace: neutral canvas, rounded selections and distinct task cards. */
 [hidden]{display:none!important}
-.projects-view,.ws-view{--black:#f3f5f7;--line:#dbe1e7;--softline:#e2e7ed;--white:#202a36;--muted:#5f6d7c;--dim:#74808e;--gold:#876633;--gold2:#ab8447;--gold3:#bea16f;background:var(--black)}
-.projects-view .bg,.ws-view .bg{display:none}
+.projects-view,.ws-view{--line:#dbe1e7;--softline:#e2e7ed;--white:#202a36;--muted:#5f6d7c;--dim:#74808e;--gold:#876633;--gold2:#ab8447;--gold3:#bea16f;background:var(--black)}
 .projects-view .topbar,.ws-view .topbar{padding:24px 0;border-color:var(--softline)}
 .projects-view .signout,.ws-view .signout{font:500 .72rem var(--sans);text-transform:none;letter-spacing:0;color:var(--muted);background:#fff;border-radius:10px}
 .projects-wrap{padding:64px 0 80px}
@@ -586,9 +585,13 @@ body{background:var(--black);color:var(--white)}
 .tasks .task,.tasks .task:first-child{padding:20px;border:1px solid #dfe5ed;border-radius:14px;background:#fff;box-shadow:0 2px 4px #24364b03;transition:border-color .2s,box-shadow .2s}
 .tasks .task:hover{background:#fff;border-color:#bbc8d7;box-shadow:0 3px 10px #24364b08}
 .task-row{gap:16px}
-.task-title{font-size:.9rem;line-height:1.55;color:#273342}
-.task-desc{font-size:.78rem;line-height:1.75;margin-top:6px;max-width:850px}
-.task.done .task-title{color:#354354;text-decoration:none}
+.task-title{font-size:.72rem;line-height:1.55;color:#273342}
+.task-desc{font-size:.624rem;line-height:1.75;margin-top:6px;max-width:850px}
+.tasks .task.done,.tasks .task.done:hover{background:#edf7f0;border-color:#c5dfce;box-shadow:0 2px 4px #285b3d05}
+.task.done .task-title{color:#2e5941;text-decoration:none}
+.task.done .task-desc{color:#526d5c}
+.task.done .cblock-task{border-top-color:#d5e8db}
+.task.done .comment{background:#f8fcf9;border-color:#d4e6da}
 .status-pill{height:auto;min-height:26px;padding:4px 9px;border-radius:7px;font:500 .65rem/1.4 var(--sans);letter-spacing:0;text-transform:none}
 .task-row>.status-pill{min-width:83px;justify-content:center}
 .status-pending{background:#f0f3f6;color:#627080;border-color:#e4e9ef}
