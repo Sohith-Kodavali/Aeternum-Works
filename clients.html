@@ -960,15 +960,8 @@ body{background:var(--black);color:var(--white)}
 
   // ===== CLIENT TASKS (items the client has to do / hand over) =====
   // Citation item fields: id, title, domain, owner, cost, paid, process, steps[], notes.
-  var CLIENT_TASKS = {
-    'foundation-seo': [
-      {
-        id:'citations',
-        title:'Citations',
-        icon:'◫',
-        kind:'citations',
-        desc:'Business listing citations and directory submissions for both websites.',
-        items:[
+  // The same citation checklist is shared by the SEO project and Envirosys.
+  var CITATION_ITEMS = [
           { id:'gbp', idx:'01', title:'Google Business Profile', domain:'Google Maps / Search', owner:'Client (Google account, Owner)', cost:'Free', paid:false,
             process:'Claim and verify the business so it appears on Google Maps and Search — the primary local listing.',
             steps:['Search "my business" on Google','Open More (⋮) → Business Profile settings','Go to People and access','Add the Aeternum email as Manager','Invite and accept from the business panel (not the email link)'],
@@ -1025,9 +1018,18 @@ body{background:var(--black);color:var(--white)}
             process:'Group listings and related centres; Meher Baba DC only, optional.',
             steps:['Update the group listing','Add Aeternum contact'],
             notes:'Meher Baba DC only (optional).' }
-        ]
-      }
-    ]
+  ];
+  var CITATION_GROUP = {
+    id:'citations',
+    title:'Citations',
+    icon:'◫',
+    kind:'citations',
+    desc:'Business listing citations and directory submissions.',
+    items:CITATION_ITEMS
+  };
+  var CLIENT_TASKS = {
+    'foundation-seo':[ CITATION_GROUP ],
+    'envirosystech':[ CITATION_GROUP ]
   };
 
   // ===== MEETINGS =====
