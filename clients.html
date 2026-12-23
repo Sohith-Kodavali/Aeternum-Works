@@ -656,6 +656,31 @@ body{background:var(--black);color:var(--white)}
 .meeting-body{min-width:0}
 .meeting-body h4{font:600 1rem/1.3 var(--sans);color:var(--white)}
 .meeting-body p{margin-top:6px;font-size:.78rem;line-height:1.65;color:var(--muted)}
+.meeting-points{margin:9px 0 0;padding-left:18px;display:grid;gap:5px}
+.meeting-points li{font-size:.78rem;line-height:1.6;color:var(--muted)}
+
+/* ===== CITATION ITEMS ===== */
+.ctask-item.cite-item{display:block;padding:20px 22px}
+.cite-top{display:flex;align-items:flex-start;justify-content:space-between;gap:14px;flex-wrap:wrap}
+.cite-head{display:flex;gap:13px;min-width:0;flex:1}
+.cite-idx{flex-shrink:0;width:34px;height:34px;border-radius:10px;display:grid;place-items:center;background:#f4eee2;border:1px solid var(--softline);color:var(--gold3);font:600 .72rem var(--mono)}
+.cite-head h4{font:600 1.02rem/1.25 var(--sans);color:var(--white)}
+.cite-meta{margin-top:4px;font-size:.7rem;color:var(--muted);line-height:1.5}
+.cite-badges{display:flex;align-items:center;gap:8px;flex-shrink:0;flex-wrap:wrap;justify-content:flex-end}
+.cite-cost{font:.5rem var(--mono);letter-spacing:.1em;text-transform:uppercase;padding:4px 9px;border-radius:999px;border:1px solid var(--softline);color:var(--muted);background:#f7f3ea;white-space:nowrap}
+.cite-cost.is-paid{color:#8a641f;border-color:#e6d3a8;background:#fcf5e8}
+.cite-toggle{font:.56rem var(--mono);letter-spacing:.12em;text-transform:uppercase;padding:7px 13px;border-radius:999px;border:1px solid var(--softline);background:#fff;color:var(--muted);cursor:pointer;transition:all .2s;white-space:nowrap}
+.cite-toggle:hover{border-color:var(--gold3);color:var(--gold)}
+.cite-toggle.is-done{background:var(--emerald);border-color:var(--emerald);color:#fff}
+.cite-process,.cite-notes{font-size:.76rem;line-height:1.65;color:var(--muted);margin-top:12px}
+.cite-process span,.cite-notes span{display:inline-block;font:.5rem var(--mono);letter-spacing:.14em;text-transform:uppercase;color:var(--gold3);margin-right:8px}
+.cite-steps{list-style:none;counter-reset:step;margin:12px 0 0;padding:0;display:grid;gap:8px}
+.cite-steps li{counter-increment:step;position:relative;padding-left:32px;font-size:.74rem;line-height:1.6;color:var(--muted)}
+.cite-steps li::before{content:counter(step);position:absolute;left:0;top:1px;width:21px;height:21px;border-radius:50%;background:#f4eee2;border:1px solid var(--softline);color:var(--gold3);font:600 .62rem var(--mono);display:grid;place-items:center}
+.cite-item.is-done{border-color:oklch(60% .12 158/.5);background:linear-gradient(180deg,#f5faf6,#eef7f1);box-shadow:0 12px 28px -20px oklch(40% .1 158/.4)}
+.cite-item.is-done h4{color:#2d7352}
+.cite-item.is-done .cite-idx{background:#edf7f1;border-color:#c5dfce;color:#2d7352}
+.cite-done-count{font:.58rem var(--mono);letter-spacing:.1em;text-transform:uppercase;color:var(--emerald);margin-left:8px}
 @media(max-width:640px){
   .ctask-item{flex-direction:column}
   .ctask-item-img{width:100%;height:160px}
@@ -934,15 +959,73 @@ body{background:var(--black);color:var(--white)}
   };
 
   // ===== CLIENT TASKS (items the client has to do / hand over) =====
-  // Each item: { title, text, image } — photos + text.
+  // Citation item fields: id, title, domain, owner, cost, paid, process, steps[], notes.
   var CLIENT_TASKS = {
     'foundation-seo': [
       {
         id:'citations',
         title:'Citations',
         icon:'◫',
+        kind:'citations',
         desc:'Business listing citations and directory submissions for both websites.',
-        items:[]
+        items:[
+          { id:'gbp', idx:'01', title:'Google Business Profile', domain:'Google Maps / Search', owner:'Client (Google account, Owner)', cost:'Free', paid:false,
+            process:'Claim and verify the business so it appears on Google Maps and Search — the primary local listing.',
+            steps:['Search "my business" on Google','Open More (⋮) → Business Profile settings','Go to People and access','Add the Aeternum email as Manager','Invite and accept from the business panel (not the email link)'],
+            notes:'Only if eligible (physical location / in-person service).' },
+          { id:'bing', idx:'02', title:'Bing Places for Business', domain:'bingplaces.com', owner:'Client (Microsoft account)', cost:'Free', paid:false,
+            process:'Bing\'s business listing; it can import and verify from Google in about two minutes.',
+            steps:['Sign in to Bing Places','Import from Google if shown','Verify and publish','Add Aeternum as a user if available, otherwise share the sign-in for the session'],
+            notes:'Fast — usually a 2-minute Google import.' },
+          { id:'apple', idx:'03', title:'Apple Business (Apple Maps)', domain:'business.apple.com', owner:'Client (Apple Account)', cost:'Free', paid:false,
+            process:'Controls the place card in Apple Maps; verification may be required.',
+            steps:['Sign in at business.apple.com','Open Maps / Grow','Add the business and verify','In Users, invite Aeternum as Manager / Admin'],
+            notes:'Verification may be required.' },
+          { id:'yelp', idx:'04', title:'Yelp for Business', domain:'biz.yelp.com/claim', owner:'Client', cost:'Free', paid:false,
+            process:'Claim the Yelp page and complete phone verification.',
+            steps:['Search the business on biz.yelp.com/claim','Start the Claim flow','Complete phone verification','Add an Aeternum user if shown'],
+            notes:'If no claim option appears → already claimed/pending → contact Yelp support.' },
+          { id:'bbb', idx:'05', title:'BBB', domain:'bbb.org/get-listed', owner:'Client', cost:'Free basic listing', paid:false,
+            process:'Better Business Bureau profile. The basic listing is free; accreditation is paid and separate.',
+            steps:['Search bbb.org/get-listed','Claim the existing listing or choose "Submit to add"','Complete the local BBB review','Add Aeternum as contact'],
+            notes:'Free basic listing; accreditation is optional and paid.' },
+          { id:'facebook', idx:'06', title:'Facebook Page', domain:'facebook.com', owner:'Client', cost:'Free', paid:false,
+            process:'Meta business page. Links from the site currently open the Facebook homepage — fix to the real page URL.',
+            steps:['Open Meta Business Portfolio','Go to Page access','Add Aeternum as Admin / Content access'],
+            notes:'Site links currently open the Facebook homepage — fix to the real page.' },
+          { id:'instagram', idx:'07', title:'Instagram', domain:'instagram.com', owner:'Client', cost:'Free', paid:false,
+            process:'Instagram business account linked to the Facebook Business account.',
+            steps:['Link Instagram to the Facebook Business account','Give Aeternum content access'],
+            notes:'Needs the real profile URL.' },
+          { id:'linkedin', idx:'08', title:'LinkedIn Company Page', domain:'linkedin.com', owner:'Client', cost:'Free', paid:false,
+            process:'Company page for trust and local presence; optional but recommended.',
+            steps:['Open the page admin tools','Add Aeternum as admin'],
+            notes:'Optional, good for trust.' },
+          { id:'guidestar', idx:'09', title:'GuideStar / Candid', domain:'guidestar.org', owner:'Client (nonprofit)', cost:'Free profile', paid:false,
+            process:'Nonprofit profile that replaces the old cert-directory rows.',
+            steps:['Create or claim the profile at guidestar.org','Invite Aeternum as a user'],
+            notes:'Nonprofit profile — replaces the old cert-directory rows.' },
+          { id:'mdnonprofits', idx:'10', title:'Maryland Nonprofits directory', domain:'marylandnonprofits.org', owner:'Client', cost:'Free', paid:false,
+            process:'State nonprofit association directory listing.',
+            steps:['Submit the listing at marylandnonprofits.org','Add Aeternum contact where allowed'],
+            notes:'Local nonprofit directory.' },
+          { id:'mocogaith', idx:'11', title:'Montgomery County / Gaithersburg community listings', domain:'county & city sites', owner:'Client', cost:'Free', paid:false,
+            process:'Local county and city community directories for local discovery.',
+            steps:['Submit to the county and city sites','Add Aeternum contact'],
+            notes:'Local discovery.' },
+          { id:'ggchamber', idx:'12', title:'Gaithersburg–Germantown Chamber', domain:'gaithersburgchamber.org', owner:'Client (membership required)', cost:'Membership required', paid:true,
+            process:'Chamber directory; only applicable if they are a member.',
+            steps:['Confirm chamber membership','Add Aeternum contact to the listing'],
+            notes:'Only if they are a member.' },
+          { id:'mcccmd', idx:'13', title:'Montgomery County Chamber', domain:'mcccmd.com', owner:'Client (membership required)', cost:'Membership required', paid:true,
+            process:'Chamber directory; only applicable if they are a member.',
+            steps:['Confirm chamber membership','Add Aeternum contact to the listing'],
+            notes:'Only if they are a member.' },
+          { id:'meherbaba-dir', idx:'14', title:'Meher Baba directory / related centres', domain:'Meher Baba group listings', owner:'Client', cost:'Free', paid:false,
+            process:'Group listings and related centres; Meher Baba DC only, optional.',
+            steps:['Update the group listing','Add Aeternum contact'],
+            notes:'Meher Baba DC only (optional).' }
+        ]
       }
     ]
   };
@@ -952,8 +1035,18 @@ body{background:var(--black);color:var(--white)}
     'foundation-seo': [
       {
         date:'2026-12-22',
-        title:'Social media account access',
-        summary:'We tried to log in to the social media accounts, but it failed because no business account is set up yet.'
+        title:'Project discussion & social media access',
+        summary:'We reviewed the project and attempted social media account access.',
+        points:[
+          'Spoke about the project scope and quotation.',
+          'Tried to log in with the Meta accounts to post the content.',
+          'Attempt failed — postponed to the next meeting.'
+        ]
+      },
+      {
+        date:'2026-12-23',
+        title:'Follow-up meeting',
+        summary:'Rescheduled from 22 Dec — continuing the discussion and retrying social media account access.'
       }
     ]
   };
@@ -1168,24 +1261,77 @@ body{background:var(--black);color:var(--white)}
       '</button>';
     }).join('')+'</div>';
   }
+  function citeStoreKey(){ return 'aeternum_cite_done_' + (activeClient || 'x'); }
+  function loadCiteDone(){
+    try{ return JSON.parse(localStorage.getItem(citeStoreKey()) || '{}') || {}; }catch(e){ return {}; }
+  }
+  function saveCiteDone(map){
+    try{ localStorage.setItem(citeStoreKey(), JSON.stringify(map)); }catch(e){}
+  }
+  function citationItemHtml(it, done){
+    var steps=(it.steps||[]).map(function(s){ return '<li>'+esc(s)+'</li>'; }).join('');
+    return '<article class="ctask-item cite-item'+(done?' is-done':'')+'" data-cite-item="'+esc(it.id)+'">'+
+      '<div class="cite-top">'+
+        '<div class="cite-head">'+
+          '<span class="cite-idx">'+esc(it.idx||'')+'</span>'+
+          '<div><h4>'+esc(it.title||'')+'</h4>'+
+          '<p class="cite-meta">'+esc(it.domain||'')+(it.owner?' · '+esc(it.owner):'')+'</p></div>'+
+        '</div>'+
+        '<div class="cite-badges">'+
+          (it.cost?'<span class="cite-cost'+(it.paid?' is-paid':'')+'">'+esc(it.cost)+'</span>':'')+
+          '<button type="button" class="cite-toggle'+(done?' is-done':'')+'" data-cite-toggle="'+esc(it.id)+'" aria-pressed="'+done+'">'+(done?'✓ Done':'Mark done')+'</button>'+
+        '</div>'+
+      '</div>'+
+      (it.process?'<p class="cite-process"><span>Process</span>'+esc(it.process)+'</p>':'')+
+      (steps?'<ol class="cite-steps">'+steps+'</ol>':'')+
+      (it.notes?'<p class="cite-notes"><span>Note</span>'+esc(it.notes)+'</p>':'')+
+    '</article>';
+  }
   function renderClientTaskGroup(id){
     var wrap=document.getElementById('clientTasksWrap');
     var groups=CLIENT_TASKS[activeClient]||[];
     var g=groups.filter(function(x){return x.id===id;})[0];
     if(!g){ renderClientTasks(); return; }
     var items=g.items||[];
-    var body=items.length
-      ? '<div class="ctask-items">'+items.map(function(it){
-          return '<article class="ctask-item">'+
-            (it.image?'<div class="ctask-item-img"><img src="'+esc(it.image)+'" alt="'+esc(it.title||'')+'" loading="lazy"></div>':'')+
-            '<div class="ctask-item-body"><h4>'+esc(it.title||'')+'</h4><p>'+esc(it.text||'')+'</p></div>'+
-          '</article>';
-        }).join('')+'</div>'
-      : '<div class="ctask-empty"><span class="ic">◫</span><h4>No '+esc(g.title.toLowerCase())+' tasks yet</h4><p>Aeternum will add '+esc(g.title.toLowerCase())+' tasks here — each with a photo and instructions.</p></div>';
+    var doneMap=loadCiteDone();
+    var doneCount=items.filter(function(it){ return doneMap[it.id]; }).length;
+    var body;
+    if(!items.length){
+      body='<div class="ctask-empty"><span class="ic">◫</span><h4>No '+esc(g.title.toLowerCase())+' tasks yet</h4><p>Aeternum will add '+esc(g.title.toLowerCase())+' tasks here — each with a photo and instructions.</p></div>';
+    }else if(g.kind==='citations'){
+      body='<div class="ctask-items">'+items.map(function(it){ return citationItemHtml(it, !!doneMap[it.id]); }).join('')+'</div>';
+    }else{
+      body='<div class="ctask-items">'+items.map(function(it){
+        return '<article class="ctask-item">'+
+          (it.image?'<div class="ctask-item-img"><img src="'+esc(it.image)+'" alt="'+esc(it.title||'')+'" loading="lazy"></div>':'')+
+          '<div class="ctask-item-body"><h4>'+esc(it.title||'')+'</h4><p>'+esc(it.text||'')+'</p></div>'+
+        '</article>';
+      }).join('')+'</div>';
+    }
     wrap.innerHTML='<button type="button" class="ctask-back" data-ctask-back><span>←</span> All client tasks</button>'+
-      '<div class="ctask-head"><h3>'+esc(g.title)+'</h3>'+(g.desc?'<p>'+esc(g.desc)+'</p>':'')+'</div>'+body;
+      '<div class="ctask-head"><h3>'+esc(g.title)+(g.kind==='citations'&&items.length?'<span class="cite-done-count">'+doneCount+' / '+items.length+' done</span>':'')+'</h3>'+(g.desc?'<p>'+esc(g.desc)+'</p>':'')+'</div>'+body;
   }
   document.getElementById('clientTasksWrap').addEventListener('click',function(e){
+    var t=e.target.closest('[data-cite-toggle]');
+    if(t){
+      var item=t.closest('[data-cite-item]');
+      var id=t.dataset.citeToggle;
+      var map=loadCiteDone();
+      var nowDone=!map[id];
+      if(nowDone) map[id]=true; else delete map[id];
+      saveCiteDone(map);
+      if(item) item.classList.toggle('is-done', nowDone);
+      t.classList.toggle('is-done', nowDone);
+      t.textContent=nowDone?'✓ Done':'Mark done';
+      t.setAttribute('aria-pressed', String(nowDone));
+      var head=document.querySelector('#clientTasksWrap .ctask-head .cite-done-count');
+      if(head){
+        var total=document.querySelectorAll('#clientTasksWrap .cite-item').length;
+        var done=document.querySelectorAll('#clientTasksWrap .cite-item.is-done').length;
+        head.textContent=done+' / '+total+' done';
+      }
+      return;
+    }
     var card=e.target.closest('[data-ctask]');
     if(card){ renderClientTaskGroup(card.dataset.ctask); return; }
     if(e.target.closest('[data-ctask-back]')) renderClientTasks();
@@ -1213,9 +1359,10 @@ body{background:var(--black);color:var(--white)}
       var day=ok?String(d.getDate()):'';
       var mon=ok?d.toLocaleDateString(undefined,{month:'short'}):'';
       var yr=ok?String(d.getFullYear()):'';
+      var points=(m.points&&m.points.length)?'<ul class="meeting-points">'+m.points.map(function(p){ return '<li>'+esc(p)+'</li>'; }).join('')+'</ul>':'';
       return '<article class="meeting-card">'+
         '<div class="meeting-date"><span class="d">'+esc(day)+'</span><span class="m">'+esc(mon)+' '+esc(yr)+'</span></div>'+
-        '<div class="meeting-body"><h4>'+esc(m.title)+'</h4><p>'+esc(m.summary)+'</p></div>'+
+        '<div class="meeting-body"><h4>'+esc(m.title)+'</h4>'+(m.summary?'<p>'+esc(m.summary)+'</p>':'')+points+'</div>'+
       '</article>';
     }).join('')+'</div>';
   }
