@@ -613,6 +613,58 @@ body{background:var(--black);color:var(--white)}
 #generalPanel .panel-head{background:#fff;padding:22px 26px}
 #generalPanel .panel-head h3{font-size:.95rem}
 #generalPanel .panel-head .tag{font:400 .7rem var(--sans);text-transform:none;letter-spacing:0;color:var(--muted)}
+/* ===== SIDEBAR SCROLLBAR ===== */
+.drawer-inner{scrollbar-width:thin;scrollbar-color:oklch(72% .1 78/.4) transparent}
+.drawer-inner::-webkit-scrollbar{width:6px}
+.drawer-inner::-webkit-scrollbar-track{background:transparent}
+.drawer-inner::-webkit-scrollbar-thumb{background:oklch(72% .1 78/.32);border-radius:999px}
+.drawer-inner::-webkit-scrollbar-thumb:hover{background:oklch(64% .12 78/.55)}
+.side-nav button[hidden]{display:none}
+
+/* ===== CLIENT TASKS ===== */
+.ctask-list{display:grid;gap:14px}
+.ctask-card{display:flex;align-items:center;gap:16px;width:100%;padding:20px 22px;text-align:left;border:1px solid var(--softline);border-radius:16px;background:#fff;box-shadow:var(--shadow);transition:border-color .2s,box-shadow .2s,transform .2s}
+.ctask-card:hover{border-color:#d8cdb8;transform:translateY(-1px);box-shadow:0 14px 34px oklch(35% .05 75/.16)}
+.ctask-card-ic{flex-shrink:0;width:46px;height:46px;border-radius:13px;display:grid;place-items:center;background:#f6efe2;border:1px solid var(--softline);color:var(--gold);font-size:1.1rem}
+.ctask-card-main{flex:1;min-width:0;display:block}
+.ctask-card-main h3{display:block;font:600 1.15rem/1.2 var(--sans);letter-spacing:-.01em;color:var(--white)}
+.ctask-card-main p{display:block;margin-top:4px;font-size:.76rem;color:var(--muted);line-height:1.5}
+.ctask-card-meta{flex-shrink:0;display:inline-flex;align-items:center;gap:8px;font:.58rem var(--mono);letter-spacing:.12em;text-transform:uppercase;color:var(--gold);white-space:nowrap}
+.ctask-back{display:inline-flex;align-items:center;gap:8px;margin-bottom:18px;padding:9px 14px;border:1px solid var(--softline);border-radius:999px;background:#fff;font:.58rem var(--mono);letter-spacing:.14em;text-transform:uppercase;color:var(--muted);transition:color .2s,border-color .2s}
+.ctask-back:hover{color:var(--gold);border-color:var(--gold3)}
+.ctask-head{margin-bottom:16px}
+.ctask-head h3{font:600 1.4rem/1.2 var(--serif);color:var(--white)}
+.ctask-head p{margin-top:6px;font-size:.78rem;color:var(--muted);line-height:1.6}
+.ctask-items{display:grid;gap:14px}
+.ctask-item{display:flex;gap:16px;padding:16px;border:1px solid var(--softline);border-radius:14px;background:#fff;box-shadow:var(--shadow)}
+.ctask-item-img{flex-shrink:0;width:150px;height:104px;border-radius:10px;overflow:hidden;background:#f4eee2;border:1px solid var(--softline)}
+.ctask-item-img img{width:100%;height:100%;object-fit:cover;display:block}
+.ctask-item-body{min-width:0}
+.ctask-item-body h4{font:600 .95rem/1.3 var(--sans);color:var(--white)}
+.ctask-item-body p{margin-top:6px;font-size:.76rem;line-height:1.6;color:var(--muted)}
+.ctask-empty{padding:46px 24px;text-align:center;border:1px dashed var(--softline);border-radius:16px;background:#fff}
+.ctask-empty .ic{font-size:1.6rem;color:var(--gold);display:block}
+.ctask-empty h4{margin:10px 0 6px;font:600 1.05rem/1.4 var(--sans);color:var(--white)}
+.ctask-empty p{font-size:.78rem;color:var(--muted);line-height:1.6;max-width:420px;margin:auto}
+
+/* ===== MEETINGS ===== */
+.meeting-list{display:grid;gap:14px}
+.meeting-card{display:flex;gap:18px;padding:20px 22px;border:1px solid var(--softline);border-radius:16px;background:#fff;box-shadow:var(--shadow)}
+.meeting-date{flex-shrink:0;width:72px;text-align:center;border-right:1px solid var(--softline);padding-right:16px}
+.meeting-date .d{display:block;font:600 1.6rem/1 var(--serif);color:var(--white)}
+.meeting-date .m{display:block;margin-top:4px;font:.5rem var(--mono);letter-spacing:.14em;text-transform:uppercase;color:var(--dim)}
+.meeting-body{min-width:0}
+.meeting-body h4{font:600 1rem/1.3 var(--sans);color:var(--white)}
+.meeting-body p{margin-top:6px;font-size:.78rem;line-height:1.65;color:var(--muted)}
+@media(max-width:640px){
+  .ctask-item{flex-direction:column}
+  .ctask-item-img{width:100%;height:160px}
+  .ctask-card{flex-wrap:wrap}
+  .meeting-card{flex-direction:column;gap:12px}
+  .meeting-date{width:auto;text-align:left;border-right:0;border-bottom:1px solid var(--softline);padding:0 0 10px}
+  .meeting-date .d{display:inline;margin-right:6px}
+  .meeting-date .m{display:inline}
+}
 @media(max-width:1200px){.mobile-nav{display:inline-flex}.drawer-handle{display:none}.ws-view .topbar .brand{margin-right:auto}}
 @media(max-width:800px){.project-list{grid-template-columns:1fr}.projects-wrap{padding-top:36px}}
 @media(max-width:640px){
@@ -742,6 +794,10 @@ body{background:var(--black);color:var(--white)}
           </div>
         </div>
 
+        <div class="pane" id="pane-ctasks">
+          <div id="clientTasksWrap"></div>
+        </div>
+
         <div class="pane" id="pane-details">
           <div class="pd-wrap" id="projectDetails"></div>
         </div>
@@ -751,12 +807,7 @@ body{background:var(--black);color:var(--white)}
         </div>
 
         <div class="pane" id="pane-meetings">
-          <div class="panel"><div class="wip-card">
-            <span class="ph-icon">◷</span>
-            <span class="pill-wip">Work in progress</span>
-            <h4>Meeting Schedules</h4>
-            <p>We're setting this up. Your upcoming calls, syncs, and meeting links will appear here soon.</p>
-          </div></div>
+          <div id="meetingsWrap"></div>
         </div>
       </div>
     </div>
@@ -777,9 +828,10 @@ body{background:var(--black);color:var(--white)}
       <div class="side-label">Dashboard</div>
       <nav class="side-nav">
         <button type="button" data-pane="progress"><span class="ic">✓</span><span><span class="t">Work Progress</span><span class="d">Checklist, tasks &amp; weekly progress</span></span></button>
+        <button type="button" data-pane="ctasks" id="navClientTasks" hidden><span class="ic">◫</span><span><span class="t">Client Tasks</span><span class="d">Citations &amp; items for you</span></span></button>
         <button type="button" data-pane="details"><span class="ic">▤</span><span><span class="t">Project Details</span><span class="d">Brief, scope, timeline &amp; contacts</span></span></button>
         <button type="button" data-pane="invoices"><span class="ic">▦</span><span><span class="t">Payment Invoices</span><span class="d">Bills, due dates &amp; payment status</span></span></button>
-        <button type="button" data-pane="meetings"><span class="ic">◷</span><span><span class="t">Meeting Schedules</span><span class="d">Upcoming calls &amp; syncs</span></span><span class="wip">WIP</span></button>
+        <button type="button" data-pane="meetings"><span class="ic">◷</span><span><span class="t">Meeting Schedules</span><span class="d">Upcoming calls &amp; syncs</span></span><span class="wip" id="meetingWip">WIP</span></button>
       </nav>
     </div>
     <div id="sideProgress" class="side-progress" aria-live="polite"></div>
@@ -878,6 +930,31 @@ body{background:var(--black);color:var(--white)}
         amount:200, currency:'USD', status:'paid', issue_date:'2026-10-16', due_date:'2026-10-16', paid_at:'2026-10-16',
         file_url:'envirosys/invoices/payment-16-oct.jpeg',
         notes:'UPI transfer · Txn #XWT3PZPG · ₹18,869.00 received' }
+    ]
+  };
+
+  // ===== CLIENT TASKS (items the client has to do / hand over) =====
+  // Each item: { title, text, image } — photos + text.
+  var CLIENT_TASKS = {
+    'foundation-seo': [
+      {
+        id:'citations',
+        title:'Citations',
+        icon:'◫',
+        desc:'Business listing citations and directory submissions for both websites.',
+        items:[]
+      }
+    ]
+  };
+
+  // ===== MEETINGS =====
+  var CLIENT_MEETINGS = {
+    'foundation-seo': [
+      {
+        date:'2026-12-22',
+        title:'Social media account access',
+        summary:'We tried to log in to the social media accounts, but it failed because no business account is set up yet.'
+      }
     ]
   };
 
@@ -1009,6 +1086,9 @@ body{background:var(--black);color:var(--white)}
     loadWorkProgress(id);
     loadProject(id);
     loadInvoices(id);
+    renderClientTasks();
+    renderMeetings();
+    document.getElementById('navClientTasks').hidden = !(CLIENT_TASKS[id] && CLIENT_TASKS[id].length);
   }
 
   // ===== PROJECT LIST =====
@@ -1046,6 +1126,7 @@ body{background:var(--black);color:var(--white)}
   // ===== SIDEBAR PANES =====
   var PANE_META={
     progress:{t:'Work Progress',s:'Live checklist for this project — statuses are kept up to date by Aeternum. You can comment on any task, week, or session.'},
+    ctasks:{t:'Client Tasks',s:'Tasks and items assigned to you for this project.'},
     details:{t:'Project Details',s:'The brief, scope, timeline and key contacts for your project.'},
     invoices:{t:'Payment Invoices',s:'Every invoice issued for this project, with due dates and payment status.'},
     meetings:{t:'Meeting Schedules',s:'Your upcoming calls and syncs will be listed here.'}
@@ -1061,12 +1142,83 @@ body{background:var(--black);color:var(--white)}
         ? 'Choose a website below to view its own checklist and progress.'
         : PANE_META[name].s+' Shared by Meher Baba DC and Huma Foundation.';
     }
+    if(name==='ctasks') renderClientTasks();
     window.scrollTo({top:0,behavior:'smooth'});
   }
   document.querySelector('.side-nav').addEventListener('click',function(e){
     var b=e.target.closest('[data-pane]');
     if(b){ setPane(b.dataset.pane); if(window.innerWidth<=PUSH_MIN) setDrawer(false); }
   });
+
+  // ===== CLIENT TASKS RENDER =====
+  function renderClientTasks(){
+    var wrap=document.getElementById('clientTasksWrap');
+    if(!wrap) return;
+    var groups=CLIENT_TASKS[activeClient]||[];
+    if(!groups.length){
+      wrap.innerHTML='<div class="ctask-empty"><span class="ic">◫</span><h4>No client tasks yet</h4><p>Tasks Aeternum assigns to you will appear here.</p></div>';
+      return;
+    }
+    wrap.innerHTML='<div class="ctask-list">'+groups.map(function(g){
+      var n=(g.items||[]).length;
+      return '<button type="button" class="ctask-card" data-ctask="'+esc(g.id)+'">'+
+        '<span class="ctask-card-ic">'+esc(g.icon||'◫')+'</span>'+
+        '<span class="ctask-card-main"><h3>'+esc(g.title)+'</h3><p>'+esc(g.desc||'')+'</p></span>'+
+        '<span class="ctask-card-meta">'+n+' task'+(n===1?'':'s')+' →</span>'+
+      '</button>';
+    }).join('')+'</div>';
+  }
+  function renderClientTaskGroup(id){
+    var wrap=document.getElementById('clientTasksWrap');
+    var groups=CLIENT_TASKS[activeClient]||[];
+    var g=groups.filter(function(x){return x.id===id;})[0];
+    if(!g){ renderClientTasks(); return; }
+    var items=g.items||[];
+    var body=items.length
+      ? '<div class="ctask-items">'+items.map(function(it){
+          return '<article class="ctask-item">'+
+            (it.image?'<div class="ctask-item-img"><img src="'+esc(it.image)+'" alt="'+esc(it.title||'')+'" loading="lazy"></div>':'')+
+            '<div class="ctask-item-body"><h4>'+esc(it.title||'')+'</h4><p>'+esc(it.text||'')+'</p></div>'+
+          '</article>';
+        }).join('')+'</div>'
+      : '<div class="ctask-empty"><span class="ic">◫</span><h4>No '+esc(g.title.toLowerCase())+' tasks yet</h4><p>Aeternum will add '+esc(g.title.toLowerCase())+' tasks here — each with a photo and instructions.</p></div>';
+    wrap.innerHTML='<button type="button" class="ctask-back" data-ctask-back><span>←</span> All client tasks</button>'+
+      '<div class="ctask-head"><h3>'+esc(g.title)+'</h3>'+(g.desc?'<p>'+esc(g.desc)+'</p>':'')+'</div>'+body;
+  }
+  document.getElementById('clientTasksWrap').addEventListener('click',function(e){
+    var card=e.target.closest('[data-ctask]');
+    if(card){ renderClientTaskGroup(card.dataset.ctask); return; }
+    if(e.target.closest('[data-ctask-back]')) renderClientTasks();
+  });
+
+  // ===== MEETINGS RENDER =====
+  function renderMeetings(){
+    var wrap=document.getElementById('meetingsWrap');
+    if(!wrap) return;
+    var list=(CLIENT_MEETINGS[activeClient]||[]).slice().sort(function(a,b){ return String(a.date||'').localeCompare(String(b.date||'')); });
+    var wip=document.getElementById('meetingWip');
+    if(wip) wip.hidden=!!list.length;
+    if(!list.length){
+      wrap.innerHTML='<div class="panel"><div class="wip-card">'+
+        '<span class="ph-icon">◷</span>'+
+        '<span class="pill-wip">Work in progress</span>'+
+        '<h4>Meeting Schedules</h4>'+
+        '<p>We\'re setting this up. Your upcoming calls, syncs, and meeting links will appear here soon.</p>'+
+      '</div></div>';
+      return;
+    }
+    wrap.innerHTML='<div class="meeting-list">'+list.map(function(m){
+      var d=m.date?new Date(m.date+'T00:00:00'):null;
+      var ok=d&&!isNaN(d.getTime());
+      var day=ok?String(d.getDate()):'';
+      var mon=ok?d.toLocaleDateString(undefined,{month:'short'}):'';
+      var yr=ok?String(d.getFullYear()):'';
+      return '<article class="meeting-card">'+
+        '<div class="meeting-date"><span class="d">'+esc(day)+'</span><span class="m">'+esc(mon)+' '+esc(yr)+'</span></div>'+
+        '<div class="meeting-body"><h4>'+esc(m.title)+'</h4><p>'+esc(m.summary)+'</p></div>'+
+      '</article>';
+    }).join('')+'</div>';
+  }
 
   // ===== SIDEBAR DRAWER =====
   var PUSH_MIN = 1200;   // above this width the drawer pushes the content instead of overlaying it
