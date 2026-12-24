@@ -630,6 +630,9 @@ body{background:var(--black);color:var(--white)}
 .ctask-card-main h3{display:block;font:600 1.15rem/1.2 var(--sans);letter-spacing:-.01em;color:var(--white)}
 .ctask-card-main p{display:block;margin-top:4px;font-size:.76rem;color:var(--muted);line-height:1.5}
 .ctask-card-meta{flex-shrink:0;display:inline-flex;align-items:center;gap:8px;font:.58rem var(--mono);letter-spacing:.12em;text-transform:uppercase;color:var(--gold);white-space:nowrap}
+.ctask-pct{font-weight:700;color:var(--gold3)}
+.ctask-prog{display:block;margin-top:11px;height:5px;border-radius:999px;background:#ece3d3;overflow:hidden}
+.ctask-prog i{display:block;height:100%;border-radius:999px;background:linear-gradient(90deg,var(--gold3),var(--gold));transition:width .6s var(--ease)}
 .ctask-back{display:inline-flex;align-items:center;gap:8px;margin-bottom:18px;padding:9px 14px;border:1px solid var(--softline);border-radius:999px;background:#fff;font:.58rem var(--mono);letter-spacing:.14em;text-transform:uppercase;color:var(--muted);transition:color .2s,border-color .2s}
 .ctask-back:hover{color:var(--gold);border-color:var(--gold3)}
 .ctask-head{margin-bottom:16px}
@@ -964,59 +967,59 @@ body{background:var(--black);color:var(--white)}
   var CITATION_ITEMS = [
           { id:'gbp', idx:'01', title:'Google Business Profile', domain:'Google Maps / Search', owner:'Client (Google account, Owner)', cost:'Free', paid:false,
             process:'Claim and verify the business so it appears on Google Maps and Search — the primary local listing.',
-            steps:['Search "my business" on Google','Open More (⋮) → Business Profile settings','Go to People and access','Add the Aeternum email as Manager','Invite and accept from the business panel (not the email link)'],
+            steps:['Search "my business" on Google','Open More (⋮) → Business Profile settings','Complete verification if prompted'],
             notes:'Only if eligible (physical location / in-person service).' },
           { id:'bing', idx:'02', title:'Bing Places for Business', domain:'bingplaces.com', owner:'Client (Microsoft account)', cost:'Free', paid:false,
             process:'Bing\'s business listing; it can import and verify from Google in about two minutes.',
-            steps:['Sign in to Bing Places','Import from Google if shown','Verify and publish','Add Aeternum as a user if available, otherwise share the sign-in for the session'],
+            steps:['Sign in to Bing Places','Import from Google if shown','Verify and publish the listing'],
             notes:'Fast — usually a 2-minute Google import.' },
           { id:'apple', idx:'03', title:'Apple Business (Apple Maps)', domain:'business.apple.com', owner:'Client (Apple Account)', cost:'Free', paid:false,
             process:'Controls the place card in Apple Maps; verification may be required.',
-            steps:['Sign in at business.apple.com','Open Maps / Grow','Add the business and verify','In Users, invite Aeternum as Manager / Admin'],
+            steps:['Sign in at business.apple.com','Open Maps / Grow','Add the business and complete verification'],
             notes:'Verification may be required.' },
           { id:'yelp', idx:'04', title:'Yelp for Business', domain:'biz.yelp.com/claim', owner:'Client', cost:'Free', paid:false,
             process:'Claim the Yelp page and complete phone verification.',
-            steps:['Search the business on biz.yelp.com/claim','Start the Claim flow','Complete phone verification','Add an Aeternum user if shown'],
+            steps:['Search the business on biz.yelp.com/claim','Start the Claim flow','Complete phone verification'],
             notes:'If no claim option appears → already claimed/pending → contact Yelp support.' },
           { id:'bbb', idx:'05', title:'BBB', domain:'bbb.org/get-listed', owner:'Client', cost:'Free basic listing', paid:false,
             process:'Better Business Bureau profile. The basic listing is free; accreditation is paid and separate.',
-            steps:['Search bbb.org/get-listed','Claim the existing listing or choose "Submit to add"','Complete the local BBB review','Add Aeternum as contact'],
+            steps:['Search bbb.org/get-listed','Claim the existing listing or choose "Submit to add"','Complete the local BBB review'],
             notes:'Free basic listing; accreditation is optional and paid.' },
           { id:'facebook', idx:'06', title:'Facebook Page', domain:'facebook.com', owner:'Client', cost:'Free', paid:false,
             process:'Meta business page. Links from the site currently open the Facebook homepage — fix to the real page URL.',
-            steps:['Open Meta Business Portfolio','Go to Page access','Add Aeternum as Admin / Content access'],
+            steps:['Open Meta Business Portfolio','Locate or claim the Facebook Page','Update the website link to the real page URL'],
             notes:'Site links currently open the Facebook homepage — fix to the real page.' },
           { id:'instagram', idx:'07', title:'Instagram', domain:'instagram.com', owner:'Client', cost:'Free', paid:false,
             process:'Instagram business account linked to the Facebook Business account.',
-            steps:['Link Instagram to the Facebook Business account','Give Aeternum content access'],
+            steps:['Link Instagram to the Facebook Business account','Confirm the correct profile URL is listed'],
             notes:'Needs the real profile URL.' },
           { id:'linkedin', idx:'08', title:'LinkedIn Company Page', domain:'linkedin.com', owner:'Client', cost:'Free', paid:false,
             process:'Company page for trust and local presence; optional but recommended.',
-            steps:['Open the page admin tools','Add Aeternum as admin'],
+            steps:['Create or claim the LinkedIn Company Page','Complete page details and verification'],
             notes:'Optional, good for trust.' },
           { id:'guidestar', idx:'09', title:'GuideStar / Candid', domain:'guidestar.org', owner:'Client (nonprofit)', cost:'Free profile', paid:false,
             process:'Nonprofit profile that replaces the old cert-directory rows.',
-            steps:['Create or claim the profile at guidestar.org','Invite Aeternum as a user'],
+            steps:['Create or claim the profile at guidestar.org','Complete and publish the nonprofit profile'],
             notes:'Nonprofit profile — replaces the old cert-directory rows.' },
           { id:'mdnonprofits', idx:'10', title:'Maryland Nonprofits directory', domain:'marylandnonprofits.org', owner:'Client', cost:'Free', paid:false,
             process:'State nonprofit association directory listing.',
-            steps:['Submit the listing at marylandnonprofits.org','Add Aeternum contact where allowed'],
+            steps:['Submit the listing at marylandnonprofits.org','Complete the directory profile'],
             notes:'Local nonprofit directory.' },
           { id:'mocogaith', idx:'11', title:'Montgomery County / Gaithersburg community listings', domain:'county & city sites', owner:'Client', cost:'Free', paid:false,
             process:'Local county and city community directories for local discovery.',
-            steps:['Submit to the county and city sites','Add Aeternum contact'],
+            steps:['Submit to the county and city community sites','Complete the local listing profiles'],
             notes:'Local discovery.' },
           { id:'ggchamber', idx:'12', title:'Gaithersburg–Germantown Chamber', domain:'gaithersburgchamber.org', owner:'Client (membership required)', cost:'Membership required', paid:true,
             process:'Chamber directory; only applicable if they are a member.',
-            steps:['Confirm chamber membership','Add Aeternum contact to the listing'],
+            steps:['Confirm chamber membership','Request or update the chamber directory listing'],
             notes:'Only if they are a member.' },
           { id:'mcccmd', idx:'13', title:'Montgomery County Chamber', domain:'mcccmd.com', owner:'Client (membership required)', cost:'Membership required', paid:true,
             process:'Chamber directory; only applicable if they are a member.',
-            steps:['Confirm chamber membership','Add Aeternum contact to the listing'],
+            steps:['Confirm chamber membership','Request or update the chamber directory listing'],
             notes:'Only if they are a member.' },
           { id:'meherbaba-dir', idx:'14', title:'Meher Baba directory / related centres', domain:'Meher Baba group listings', owner:'Client', cost:'Free', paid:false,
             process:'Group listings and related centres; Meher Baba DC only, optional.',
-            steps:['Update the group listing','Add Aeternum contact'],
+            steps:['Update the group listing details'],
             notes:'Meher Baba DC only (optional).' }
   ];
   var CITATION_GROUP = {
@@ -1048,7 +1051,7 @@ body{background:var(--black);color:var(--white)}
       {
         date:'2026-12-23',
         title:'Follow-up meeting',
-        summary:'Rescheduled from 22 Dec — continuing the discussion and retrying social media account access.'
+        summary:'Completed LinkedIn manager access; converted the Facebook personal profile into a business account; added Meta Business Manager to Facebook; and raised a token in Squarespace for ownership verification.'
       }
     ]
   };
@@ -1254,21 +1257,52 @@ body{background:var(--black);color:var(--white)}
       wrap.innerHTML='<div class="ctask-empty"><span class="ic">◫</span><h4>No client tasks yet</h4><p>Tasks Aeternum assigns to you will appear here.</p></div>';
       return;
     }
+    var doneMap=loadCiteDone();
     wrap.innerHTML='<div class="ctask-list">'+groups.map(function(g){
-      var n=(g.items||[]).length;
+      var items=g.items||[];
+      var n=items.length;
+      var isCite=g.kind==='citations' && n;
+      var done=0,pct=0;
+      if(isCite){
+        done=items.filter(function(it){ return doneMap[it.id]; }).length;
+        pct=Math.round(done/n*100);
+      }
+      var meta=isCite
+        ? '<span class="ctask-pct">'+done+'/'+n+' · '+pct+'%</span>'
+        : n+' task'+(n===1?'':'s');
+      var bar=isCite
+        ? '<span class="ctask-prog"><i style="width:'+pct+'%"></i></span>'
+        : '';
       return '<button type="button" class="ctask-card" data-ctask="'+esc(g.id)+'">'+
         '<span class="ctask-card-ic">'+esc(g.icon||'◫')+'</span>'+
-        '<span class="ctask-card-main"><h3>'+esc(g.title)+'</h3><p>'+esc(g.desc||'')+'</p></span>'+
-        '<span class="ctask-card-meta">'+n+' task'+(n===1?'':'s')+' →</span>'+
+        '<span class="ctask-card-main"><h3>'+esc(g.title)+'</h3><p>'+esc(g.desc||'')+'</p>'+bar+'</span>'+
+        '<span class="ctask-card-meta">'+meta+' →</span>'+
       '</button>';
     }).join('')+'</div>';
   }
-  function citeStoreKey(){ return 'aeternum_cite_done_' + (activeClient || 'x'); }
+  // Citation progress is shared across every workspace that uses the same checklist.
+  var CITE_STORE_KEY = 'aeternum_cite_done_citations';
+  function citeStoreKey(){ return CITE_STORE_KEY; }
   function loadCiteDone(){
-    try{ return JSON.parse(localStorage.getItem(citeStoreKey()) || '{}') || {}; }catch(e){ return {}; }
+    try{
+      var shared=JSON.parse(localStorage.getItem(CITE_STORE_KEY) || '{}') || {};
+      // One-time merge of older per-project progress so no ticks are lost.
+      var legacyKeys=['foundation-seo','envirosystech','meherbaba','humafoundation'];
+      var merged=false;
+      legacyKeys.forEach(function(cid){
+        var k='aeternum_cite_done_'+cid;
+        if(k===CITE_STORE_KEY) return;
+        try{
+          var m=JSON.parse(localStorage.getItem(k) || '{}') || {};
+          Object.keys(m).forEach(function(id){ if(m[id] && !shared[id]){ shared[id]=true; merged=true; } });
+        }catch(e){}
+      });
+      if(merged) saveCiteDone(shared);
+      return shared;
+    }catch(e){ return {}; }
   }
   function saveCiteDone(map){
-    try{ localStorage.setItem(citeStoreKey(), JSON.stringify(map)); }catch(e){}
+    try{ localStorage.setItem(CITE_STORE_KEY, JSON.stringify(map)); }catch(e){}
   }
   function citationItemHtml(it, done){
     var steps=(it.steps||[]).map(function(s){ return '<li>'+esc(s)+'</li>'; }).join('');
