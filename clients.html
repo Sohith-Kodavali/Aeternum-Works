@@ -1051,7 +1051,13 @@ body{background:var(--black);color:var(--white)}
       {
         date:'2026-12-23',
         title:'Follow-up meeting',
-        summary:'Completed LinkedIn manager access; converted the Facebook personal profile into a business account; added Meta Business Manager to Facebook; and raised a token in Squarespace for ownership verification.'
+        summary:'',
+        points:[
+          'Completed LinkedIn manager access.',
+          'Converted the Facebook personal profile into a business account.',
+          'Added Meta Business Manager to Facebook.',
+          'Raised a token in Squarespace for ownership verification.'
+        ]
       }
     ]
   };
@@ -1287,17 +1293,22 @@ body{background:var(--black);color:var(--white)}
     try{
       var shared=JSON.parse(localStorage.getItem(CITE_STORE_KEY) || '{}') || {};
       // One-time merge of older per-project progress so no ticks are lost.
+      // Legacy keys are removed afterwards so an intentional undo is never re-merged.
       var legacyKeys=['foundation-seo','envirosystech','meherbaba','humafoundation'];
-      var merged=false;
+      var foundLegacy=false, merged=false;
       legacyKeys.forEach(function(cid){
         var k='aeternum_cite_done_'+cid;
         if(k===CITE_STORE_KEY) return;
+        var raw=localStorage.getItem(k);
+        if(raw===null) return;
+        foundLegacy=true;
         try{
-          var m=JSON.parse(localStorage.getItem(k) || '{}') || {};
+          var m=JSON.parse(raw) || {};
           Object.keys(m).forEach(function(id){ if(m[id] && !shared[id]){ shared[id]=true; merged=true; } });
         }catch(e){}
+        localStorage.removeItem(k);
       });
-      if(merged) saveCiteDone(shared);
+      if(merged || foundLegacy) saveCiteDone(shared);
       return shared;
     }catch(e){ return {}; }
   }
@@ -1315,7 +1326,7 @@ body{background:var(--black);color:var(--white)}
         '</div>'+
         '<div class="cite-badges">'+
           (it.cost?'<span class="cite-cost'+(it.paid?' is-paid':'')+'">'+esc(it.cost)+'</span>':'')+
-          '<button type="button" class="cite-toggle'+(done?' is-done':'')+'" data-cite-toggle="'+esc(it.id)+'" aria-pressed="'+done+'">'+(done?'✓ Done':'Mark done')+'</button>'+
+          '<button type="button" class="cite-toggle'+(done?' is-done':'')+'" data-cite-toggle="'+esc(it.id)+'" aria-pressed="'+done+'">'+(done?'✓ Done · Undo':'Mark done')+'</button>'+
         '</div>'+
       '</div>'+
       (it.process?'<p class="cite-process"><span>Process</span>'+esc(it.process)+'</p>':'')+
@@ -1358,7 +1369,7 @@ body{background:var(--black);color:var(--white)}
       saveCiteDone(map);
       if(item) item.classList.toggle('is-done', nowDone);
       t.classList.toggle('is-done', nowDone);
-      t.textContent=nowDone?'✓ Done':'Mark done';
+      t.textContent=nowDone?'✓ Done · Undo':'Mark done';
       t.setAttribute('aria-pressed', String(nowDone));
       var head=document.querySelector('#clientTasksWrap .ctask-head .cite-done-count');
       if(head){
