@@ -919,8 +919,8 @@ body{background:var(--black);color:var(--white)}
     'foundation-seo': {
       name:'Meher Baba DC & Huma Foundation',
       tagline:'A shared SEO engagement for two websites, with a separate checklist and progress for each.',
-      status:'pending',
-      description:'Planned website audits and SEO work for Meher Baba DC and Huma Foundation. Scope, schedule and checklists will be confirmed after project approval. Project details, payment invoices and meeting schedules are shared across both websites.'
+      status:'active',
+      description:'Website audits and ongoing SEO work for Meher Baba DC and Huma Foundation. Project details, payment invoices and meeting schedules are shared across both websites.'
     }
   };
   var CLIENT_DOCS = {
@@ -1183,7 +1183,7 @@ body{background:var(--black);color:var(--white)}
     mono.textContent = c.initial;
     mono.className = 'client-monogram accent-'+c.accent;
     document.getElementById('cName').value = whoami();
-    document.getElementById('workspaceStatus').textContent=id==='foundation-seo'?'Awaiting approval':'Active';
+    document.getElementById('workspaceStatus').textContent='Active';
     showView('workspace');
     setDrawer(window.innerWidth > PUSH_MIN);
     setPane('progress');
@@ -1202,10 +1202,11 @@ body{background:var(--black);color:var(--white)}
     el.innerHTML = ACCOUNT_PROJECTS.map(function(id,index){
       var c = CLIENTS[id] || {};
       var p = LOCAL_PROJECTS[id] || {};
+      var isPending=(p.status||'active')==='pending';
       var desc = c.websites?'One SEO engagement. Two websites, each with its own checklist and progress.':p.tagline || 'Your project workspace, updates and deliverables.';
       var labels=c.websites?c.websites.map(function(site){return CLIENTS[site].name;}):['Website audit','SEO optimization'];
       return '<button type="button" class="project-card" data-project="'+esc(id)+'">'+
-        '<span class="pc-top"><span class="client-monogram accent-'+esc(c.accent||'sapphire')+'">'+esc(c.initial||'•')+'</span><span class="pc-state'+(c.websites?' awaiting':'')+'">'+(c.websites?'Awaiting approval':'In progress')+'</span></span>'+
+        '<span class="pc-top"><span class="client-monogram accent-'+esc(c.accent||'sapphire')+'">'+esc(c.initial||'•')+'</span><span class="pc-state'+(isPending?' awaiting':'')+'">'+(isPending?'Awaiting approval':'In progress')+'</span></span>'+
         '<span class="pc-main"><span class="pc-number">Project '+String(index+1).padStart(2,'0')+'</span><h3>'+esc(c.name||id)+'</h3><p>'+esc(desc)+'</p></span>'+
         '<span class="pc-labels">'+labels.map(function(label){return '<span>'+esc(label)+'</span>';}).join('')+'</span>'+
         '<span class="pc-footer"><span>'+(c.websites?'2 websites · Shared project workspace':'1 website · Project workspace')+'</span><span class="pc-arrow">Open project <span aria-hidden="true">↗</span></span></span>'+
@@ -1457,7 +1458,7 @@ body{background:var(--black);color:var(--white)}
   function progressText(summary){
     if(summary.state==='loading') return 'Loading checklist…';
     if(summary.state==='error') return 'Progress unavailable';
-    if(!summary.total) return activeClient==='foundation-seo'?'Awaiting project approval':'Checklist not set up yet';
+    if(!summary.total) return 'Checklist not set up yet';
     return summary.done+' of '+summary.total+' task'+(summary.total===1?'':'s')+' completed';
   }
   function renderProgressCards(){
@@ -1561,9 +1562,7 @@ body{background:var(--black);color:var(--white)}
     renderProgressCards();
 
     var listEl=document.getElementById('taskList');
-    if(!total){ listEl.innerHTML=activeClient==='foundation-seo'
-      ? '<div class="checklist-empty"><span class="checklist-eyebrow">Awaiting approval</span><h4>'+esc(CLIENTS[wsClientId].name)+'</h4><p>The checklist and progress for this website will be set up once the project is approved.</p></div>'
-      : '<div class="empty">No tasks yet. Aeternum will add them here as the project starts.</div>'; renderGeneral(); return; }
+    if(!total){ listEl.innerHTML='<div class="empty">No tasks yet. Aeternum will add them here as the project starts.</div>'; renderGeneral(); return; }
 
     var sessions=[];
     wsTasks.forEach(function(t){
