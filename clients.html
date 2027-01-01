@@ -650,6 +650,21 @@ body{background:var(--black);color:var(--white)}
 .ctask-empty h4{margin:10px 0 6px;font:600 1.05rem/1.4 var(--sans);color:var(--white)}
 .ctask-empty p{font-size:.78rem;color:var(--muted);line-height:1.6;max-width:420px;margin:auto}
 
+/* ===== SOCIAL MEDIA UPDATES ===== */
+.social-note{font-size:.78rem;line-height:1.6;color:var(--muted);margin-bottom:16px}
+.social-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:18px}
+.social-card{border:1px solid #dfe5ec;border-radius:16px;background:#fff;overflow:hidden;box-shadow:0 3px 16px #24364b06;display:flex;flex-direction:column}
+.social-card-img{aspect-ratio:4/3;background:#f4efe4;overflow:hidden}
+.social-card-img img{width:100%;height:100%;object-fit:cover;display:block}
+.social-card-body{padding:16px 18px 18px;display:flex;flex-direction:column;gap:6px;flex:1}
+.social-date{font:500 .62rem var(--sans);letter-spacing:.08em;text-transform:uppercase;color:var(--gold)}
+.social-title{font:600 .95rem/1.4 var(--sans);color:var(--white)}
+.social-desc{font-size:.78rem;line-height:1.65;color:var(--muted);white-space:pre-wrap}
+.social-empty{padding:46px 24px;text-align:center;border:1px dashed var(--softline);border-radius:16px;background:#fff}
+.social-empty .ic{font-size:1.6rem;color:var(--gold);display:block}
+.social-empty h4{margin:10px 0 6px;font:600 1.05rem/1.4 var(--sans);color:var(--white)}
+.social-empty p{font-size:.78rem;color:var(--muted);line-height:1.6;max-width:420px;margin:auto}
+
 /* ===== MEETINGS ===== */
 .meeting-list{display:grid;gap:14px}
 .meeting-card{display:flex;gap:18px;padding:20px 22px;border:1px solid var(--softline);border-radius:16px;background:#fff;box-shadow:var(--shadow)}
@@ -826,6 +841,10 @@ body{background:var(--black);color:var(--white)}
           <div id="clientTasksWrap"></div>
         </div>
 
+        <div class="pane" id="pane-social">
+          <div id="socialWrap"></div>
+        </div>
+
         <div class="pane" id="pane-details">
           <div class="pd-wrap" id="projectDetails"></div>
         </div>
@@ -857,6 +876,7 @@ body{background:var(--black);color:var(--white)}
       <nav class="side-nav">
         <button type="button" data-pane="progress"><span class="ic">✓</span><span><span class="t">Work Progress</span><span class="d">Checklist, tasks &amp; weekly progress</span></span></button>
         <button type="button" data-pane="ctasks" id="navClientTasks" hidden><span class="ic">◫</span><span><span class="t">Client Tasks</span><span class="d">Citations &amp; items for you</span></span></button>
+        <button type="button" data-pane="social" id="navSocial" hidden><span class="ic">◎</span><span><span class="t">Social Media Updates</span><span class="d">Photos &amp; captions before they go live</span></span></button>
         <button type="button" data-pane="details"><span class="ic">▤</span><span><span class="t">Project Details</span><span class="d">Brief, scope, timeline &amp; contacts</span></span></button>
         <button type="button" data-pane="invoices"><span class="ic">▦</span><span><span class="t">Payment Invoices</span><span class="d">Bills, due dates &amp; payment status</span></span></button>
         <button type="button" data-pane="meetings"><span class="ic">◷</span><span><span class="t">Meeting Schedules</span><span class="d">Upcoming calls &amp; syncs</span></span><span class="wip" id="meetingWip">WIP</span></button>
@@ -1227,6 +1247,8 @@ body{background:var(--black);color:var(--white)}
     renderClientTasks();
     renderMeetings();
     document.getElementById('navClientTasks').hidden = !(CLIENT_TASKS[id] && CLIENT_TASKS[id].length);
+    document.getElementById('navSocial').hidden = (id !== 'envirosystech');
+    socialState = 'idle';
   }
 
   // ===== PROJECT LIST =====
@@ -1268,7 +1290,8 @@ body{background:var(--black);color:var(--white)}
     ctasks:{t:'Client Tasks',s:'Tasks and items assigned to you for this project.'},
     details:{t:'Project Details',s:'The brief, scope, timeline and key contacts for your project.'},
     invoices:{t:'Payment Invoices',s:'Every invoice issued for this project, with due dates and payment status.'},
-    meetings:{t:'Meeting Schedules',s:'Your upcoming calls and syncs will be listed here.'}
+    meetings:{t:'Meeting Schedules',s:'Your upcoming calls and syncs will be listed here.'},
+    social:{t:'Social Media Updates',s:'Photos and captions for your 30-day social media plan — previewed here before they are posted.'}
   };
   function setPane(name){
     if(!PANE_META[name]) name='progress';
@@ -1282,6 +1305,7 @@ body{background:var(--black);color:var(--white)}
         : PANE_META[name].s+' Shared by Meher Baba DC and Huma Foundation.';
     }
     if(name==='ctasks') renderClientTasks();
+    if(name==='social') openSocial();
     window.scrollTo({top:0,behavior:'smooth'});
   }
   document.querySelector('.side-nav').addEventListener('click',function(e){
@@ -1418,6 +1442,70 @@ body{background:var(--black);color:var(--white)}
     if(card){ renderClientTaskGroup(card.dataset.ctask); return; }
     if(e.target.closest('[data-ctask-back]')) renderClientTasks();
   });
+
+  // ===== SOCIAL MEDIA UPDATES =====
+  var SOCIAL_KEY = 'social_posts_envirosystech';
+  var socialPosts = [], socialState = 'idle';
+
+  function openSocial(){
+    if(socialState === 'idle' || socialState === 'error') loadSocial();
+    else renderSocial();
+  }
+  function loadSocial(){
+    socialState = 'loading';
+    renderSocial();
+    if(!sb){ socialState = 'error'; renderSocial(); return; }
+    sb.from('settings').select('value').eq('key', SOCIAL_KEY).limit(1).then(function(r){
+      if(r && r.error){ console.error(r.error); socialState = 'error'; renderSocial(); return; }
+      var row = (r && r.data && r.data[0]) || null;
+      var list = [];
+      try{ list = row && row.value ? JSON.parse(row.value) : []; }catch(e){ list = []; }
+      if(!Array.isArray(list)) list = [];
+      list = list.filter(function(p){ return p && (p.image || p.title); });
+      list.sort(function(a, b){ return String(a.date || '').localeCompare(String(b.date || '')); });
+      socialPosts = list;
+      socialState = 'ready';
+      renderSocial();
+    }, function(e){
+      console.error(e);
+      socialState = 'error';
+      renderSocial();
+    });
+  }
+  function fmtSocialDate(s){
+    if(!s) return '';
+    var d = new Date(s + 'T00:00:00');
+    if(isNaN(d.getTime())) return s;
+    return d.toLocaleDateString(undefined, { weekday:'short', day:'numeric', month:'short', year:'numeric' });
+  }
+  function renderSocial(){
+    var wrap = document.getElementById('socialWrap');
+    if(!wrap) return;
+    if(socialState === 'loading'){
+      wrap.innerHTML = '<div class="social-empty"><span class="ic">◎</span><h4>Loading posts…</h4></div>';
+      return;
+    }
+    if(socialState === 'error'){
+      wrap.innerHTML = '<div class="social-empty"><span class="ic">◎</span><h4>Could not load the posts</h4><p>Please refresh the page to try again.</p></div>';
+      return;
+    }
+    if(!socialPosts.length){
+      wrap.innerHTML = '<div class="social-empty"><span class="ic">◎</span><h4>Posts coming soon</h4><p>Photos and captions for the 30-day social media plan will appear here before they are posted to your social accounts.</p></div>';
+      return;
+    }
+    var cards = socialPosts.map(function(p){
+      return '<article class="social-card">'+
+        '<div class="social-card-img">'+(p.image ? '<img src="'+esc(p.image)+'" alt="'+esc(p.title || 'Post photo')+'" loading="lazy">' : '')+'</div>'+
+        '<div class="social-card-body">'+
+          (p.date ? '<span class="social-date">'+esc(fmtSocialDate(p.date))+'</span>' : '')+
+          '<h4 class="social-title">'+esc(p.title || '')+'</h4>'+
+          (p.description ? '<p class="social-desc">'+esc(p.description)+'</p>' : '')+
+        '</div>'+
+      '</article>';
+    }).join('');
+    wrap.innerHTML = '<p class="social-note">30-day social media plan — one post every two days. Preview of the photos and captions before they go live.</p>'+
+      '<div class="social-grid">'+cards+'</div>';
+  }
 
   // ===== MEETINGS RENDER =====
   function renderMeetings(){

@@ -240,6 +240,7 @@ tbody tr.expanded{background:rgba(132,94,194,.04)}
       <a href="#" data-view="jobs"><span>💼</span> Job Posts <span class="badge" id="badgeJobs">0</span></a>
       <a href="#" data-view="queries"><span>💬</span> Queries <span class="badge" id="badgeQueries">0</span></a>
       <a href="#" data-view="clients"><span>🗂</span> Client Checklists</a>
+      <a href="#" data-view="social"><span>&#128247;</span> Social Media Updates</a>
       <span class="nav-section">By Status</span>
       <a href="#" data-filter="status:new"><span>🆕</span> New <span class="badge" id="badgeNew">0</span></a>
       <a href="#" data-filter="status:reviewed"><span>👁</span> Reviewed <span class="badge" id="badgeReviewed">0</span></a>
@@ -348,6 +349,15 @@ tbody tr.expanded{background:rgba(132,94,194,.04)}
       </div>
       <div id="clientTaskList" style="padding:20px"></div>
     </div>
+
+    <!-- Social Media Updates -->
+    <div class="table-wrap" id="socialWrap" style="display:none">
+      <div class="table-header">
+        <h3>Social Media Updates <span style="font-weight:400;color:var(--muted);font-size:.72rem">· Envirosys Technologies</span></h3>
+        <button class="add-job-btn" id="addSocialBtn">+ New Post</button>
+      </div>
+      <div id="socialAdminList" style="padding:20px"></div>
+    </div>
   </div>
 </div>
 
@@ -421,6 +431,34 @@ tbody tr.expanded{background:rgba(132,94,194,.04)}
     <div class="modal-actions">
       <button class="cancel-btn" id="taskCancelBtn">Cancel</button>
       <button class="save-btn" id="taskSaveBtn">Save Task</button>
+    </div>
+  </div>
+</div>
+
+<!-- Social Post Modal -->
+<div class="modal-overlay" id="socialModalOverlay">
+  <div class="modal">
+    <h2 id="socialModalTitle">New Social Post</h2>
+    <div class="form-field">
+      <label>Post date *</label>
+      <input type="date" id="socialDate">
+    </div>
+    <div class="form-field">
+      <label>Title *</label>
+      <input type="text" id="socialTitle" placeholder="e.g. Stormwater permitting in Maryland">
+    </div>
+    <div class="form-field">
+      <label>Description</label>
+      <textarea id="socialDesc" placeholder="The caption shown with the photo..."></textarea>
+    </div>
+    <div class="form-field">
+      <label>Photo *</label>
+      <input type="file" id="socialImage" accept="image/*" style="padding:9px">
+      <div id="socialImagePreview" style="margin-top:10px"></div>
+    </div>
+    <div class="modal-actions">
+      <button class="cancel-btn" id="socialCancelBtn">Cancel</button>
+      <button class="save-btn" id="socialSaveBtn">Save Post</button>
     </div>
   </div>
 </div>
@@ -709,6 +747,15 @@ tbody tr.expanded{background:rgba(132,94,194,.04)}
       return;
     }
 
+    if(a.dataset.view==='social'){
+      document.querySelectorAll('#sideNav a').forEach(function(l){l.classList.remove('active')});
+      a.classList.add('active');
+      currentView='social';
+      showSocialView();
+      sidebar.classList.remove('open');sidebarOverlay.classList.remove('open');
+      return;
+    }
+
     if(!a.dataset.filter) return;
     document.querySelectorAll('#sideNav a').forEach(function(l){l.classList.remove('active')});
     a.classList.add('active');
@@ -724,26 +771,38 @@ tbody tr.expanded{background:rgba(132,94,194,.04)}
     document.getElementById('jobsWrap').style.display='block';
     document.getElementById('queriesWrap').style.display='none';
     document.getElementById('clientsWrap').style.display='none';
+    document.getElementById('socialWrap').style.display='none';
   }
   function showCandidatesView(){
     document.getElementById('jobsWrap').style.display='none';
     document.getElementById('candidatesWrap').style.display='block';
     document.getElementById('queriesWrap').style.display='none';
     document.getElementById('clientsWrap').style.display='none';
+    document.getElementById('socialWrap').style.display='none';
   }
   function showQueriesView(){
     document.getElementById('candidatesWrap').style.display='none';
     document.getElementById('jobsWrap').style.display='none';
     document.getElementById('queriesWrap').style.display='block';
     document.getElementById('clientsWrap').style.display='none';
+    document.getElementById('socialWrap').style.display='none';
   }
   function showClientsView(){
     document.getElementById('candidatesWrap').style.display='none';
     document.getElementById('jobsWrap').style.display='none';
     document.getElementById('queriesWrap').style.display='none';
     document.getElementById('clientsWrap').style.display='block';
+    document.getElementById('socialWrap').style.display='none';
     initClientPicker();
     loadClientTasks();
+  }
+  function showSocialView(){
+    document.getElementById('candidatesWrap').style.display='none';
+    document.getElementById('jobsWrap').style.display='none';
+    document.getElementById('queriesWrap').style.display='none';
+    document.getElementById('clientsWrap').style.display='none';
+    document.getElementById('socialWrap').style.display='block';
+    loadSocialPosts();
   }
 
   // ===== CHIP FILTERS =====
@@ -1090,6 +1149,150 @@ tbody tr.expanded{background:rgba(132,94,194,.04)}
   document.getElementById('clientPicker').addEventListener('change',function(){
     currentClientId=this.value;
     loadClientTasks();
+  });
+
+  // ===== SOCIAL MEDIA UPDATES =====
+  var SOCIAL_KEY='social_posts_envirosystech';
+  var socialPosts=[], editingSocialId=null, socialImageData='';
+  var socialModalOverlay=document.getElementById('socialModalOverlay');
+
+  async function fetchSocialPosts(){
+    var r=await supabase.from('settings').select('value').eq('key',SOCIAL_KEY).limit(1);
+    if(r.error) throw r.error;
+    var row=(r.data&&r.data[0])||null;
+    var list=[];
+    try{ list=row&&row.value?JSON.parse(row.value):[] }catch(e){ list=[] }
+    return Array.isArray(list)?list:[];
+  }
+  async function storeSocialPosts(list){
+    var r=await supabase.from('settings').upsert({key:SOCIAL_KEY,value:JSON.stringify(list)},{onConflict:'key'});
+    if(r.error) throw r.error;
+  }
+  async function loadSocialPosts(){
+    var wrap=document.getElementById('socialAdminList');
+    wrap.innerHTML='<div style="padding:20px;color:var(--muted)">Loading…</div>';
+    try{
+      socialPosts=await fetchSocialPosts();
+    }catch(e){
+      console.error(e);
+      wrap.innerHTML='<div style="color:var(--muted);padding:24px">Could not load the posts.<br><span style="font-size:12px">'+esc(e.message||e)+'</span></div>';
+      return;
+    }
+    socialPosts.sort(function(a,b){ return String(a.date||'').localeCompare(String(b.date||'')); });
+    renderSocialPosts();
+  }
+  function socialDateLabel(s){
+    if(!s) return '';
+    var d=new Date(s+'T00:00:00');
+    if(isNaN(d.getTime())) return s;
+    return d.toLocaleDateString(undefined,{weekday:'short',day:'numeric',month:'short',year:'numeric'});
+  }
+  function renderSocialPosts(){
+    var wrap=document.getElementById('socialAdminList');
+    if(!socialPosts.length){ wrap.innerHTML='<div style="text-align:center;color:var(--muted);padding:40px">No posts yet. Click "+ New Post" to add one.</div>'; return; }
+    wrap.innerHTML='<div class="job-manage-grid" style="margin-top:0">'+socialPosts.map(function(p){
+      return '<div style="background:#fff;border:1px solid var(--border);border-radius:14px;overflow:hidden;display:flex;flex-direction:column">'+
+        '<div style="aspect-ratio:4/3;background:#f3f4f8;overflow:hidden">'+(p.image?'<img src="'+esc(p.image)+'" alt="" style="width:100%;height:100%;object-fit:cover;display:block">':'')+'</div>'+
+        '<div style="padding:14px 16px;display:flex;flex-direction:column;gap:4px;flex:1">'+
+          '<span style="font-size:11px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;color:#9a7414">'+esc(socialDateLabel(p.date))+'</span>'+
+          '<strong style="font-size:13px">'+esc(p.title||'')+'</strong>'+
+          (p.description?'<span style="font-size:12px;color:var(--muted);line-height:1.5">'+esc(p.description)+'</span>':'')+
+          '<div style="display:flex;gap:6px;margin-top:10px">'+
+            '<button class="edit-social" data-id="'+esc(p.id)+'" style="padding:5px 10px;border-radius:8px;border:1px solid var(--border);background:#fff;font-size:12px">Edit</button>'+
+            '<button class="danger delete-social" data-id="'+esc(p.id)+'" style="padding:5px 10px;border-radius:8px;border:1px solid #f3c4c4;background:#fff;color:#c0392b;font-size:12px">Delete</button>'+
+          '</div>'+
+        '</div>'+
+      '</div>';
+    }).join('')+'</div>';
+  }
+  document.getElementById('addSocialBtn').addEventListener('click',function(){
+    editingSocialId=null; socialImageData='';
+    document.getElementById('socialModalTitle').textContent='New Social Post';
+    document.getElementById('socialDate').value='';
+    document.getElementById('socialTitle').value='';
+    document.getElementById('socialDesc').value='';
+    document.getElementById('socialImage').value='';
+    document.getElementById('socialImagePreview').innerHTML='';
+    socialModalOverlay.classList.add('open');
+  });
+  document.getElementById('socialCancelBtn').addEventListener('click',function(){socialModalOverlay.classList.remove('open')});
+  socialModalOverlay.addEventListener('click',function(e){if(e.target===socialModalOverlay)socialModalOverlay.classList.remove('open')});
+
+  document.getElementById('socialImage').addEventListener('change',function(){
+    var f=this.files&&this.files[0];
+    if(!f) return;
+    if(!/^image\//.test(f.type)){ alert('Please choose an image file'); this.value=''; return; }
+    var reader=new FileReader();
+    reader.onload=function(){
+      var img=new Image();
+      img.onload=function(){
+        var max=1280;
+        var w=img.naturalWidth, h=img.naturalHeight;
+        if(w>max||h>max){ var s=Math.min(max/w,max/h); w=Math.round(w*s); h=Math.round(h*s); }
+        var cv=document.createElement('canvas'); cv.width=w; cv.height=h;
+        var ctx=cv.getContext('2d');
+        ctx.fillStyle='#fff'; ctx.fillRect(0,0,w,h);
+        ctx.drawImage(img,0,0,w,h);
+        socialImageData=cv.toDataURL('image/jpeg',0.82);
+        var kb=Math.round(socialImageData.length*0.75/1024);
+        document.getElementById('socialImagePreview').innerHTML='<img src="'+socialImageData+'" alt="Preview" style="max-width:100%;border-radius:10px;display:block;margin-bottom:6px"><span style="font-size:11px;color:var(--muted)">Saved at '+w+'×'+h+' · ~'+kb+' KB</span>';
+      };
+      img.onerror=function(){ alert('Could not read that image'); };
+      img.src=reader.result;
+    };
+    reader.readAsDataURL(f);
+  });
+
+  document.getElementById('socialSaveBtn').addEventListener('click',async function(){
+    var btn=this;
+    var date=document.getElementById('socialDate').value;
+    var title=document.getElementById('socialTitle').value.trim();
+    if(!date){ alert('Post date is required'); return; }
+    if(!title){ alert('Title is required'); return; }
+    if(!editingSocialId && !socialImageData){ alert('Please choose a photo'); return; }
+    var description=document.getElementById('socialDesc').value.trim();
+    try{
+      btn.disabled=true;
+      var list=await fetchSocialPosts();
+      if(editingSocialId){
+        var i=list.findIndex(function(x){ return x.id===editingSocialId; });
+        if(i===-1) throw new Error('Post not found');
+        list[i]=Object.assign({}, list[i], {date:date, title:title, description:description});
+        if(socialImageData) list[i].image=socialImageData;
+      }else{
+        list.push({ id:'p'+Date.now().toString(36)+Math.random().toString(36).slice(2,6), date:date, title:title, description:description, image:socialImageData, created_at:new Date().toISOString() });
+      }
+      await storeSocialPosts(list);
+      socialModalOverlay.classList.remove('open');
+      btn.disabled=false;
+      loadSocialPosts();
+    }catch(e){ console.error(e); btn.disabled=false; alert('Failed to save the post'); }
+  });
+
+  document.getElementById('socialAdminList').addEventListener('click',async function(e){
+    var btn=e.target.closest('button');
+    if(!btn) return;
+    var id=btn.dataset.id;
+    var p=socialPosts.find(function(x){ return x.id===id; });
+    if(!p) return;
+    if(btn.classList.contains('edit-social')){
+      editingSocialId=id; socialImageData='';
+      document.getElementById('socialModalTitle').textContent='Edit Social Post';
+      document.getElementById('socialDate').value=p.date||'';
+      document.getElementById('socialTitle').value=p.title||'';
+      document.getElementById('socialDesc').value=p.description||'';
+      document.getElementById('socialImage').value='';
+      document.getElementById('socialImagePreview').innerHTML=(p.image?'<img src="'+p.image+'" alt="Current photo" style="max-width:100%;border-radius:10px;display:block;margin-bottom:6px"><span style="font-size:11px;color:var(--muted)">Current photo — choose a new one to replace it</span>':'');
+      socialModalOverlay.classList.add('open');
+    }else if(btn.classList.contains('delete-social')){
+      if(!confirm('Delete this post?')) return;
+      try{
+        var list=await fetchSocialPosts();
+        list=list.filter(function(x){ return x.id!==id; });
+        await storeSocialPosts(list);
+        loadSocialPosts();
+      }catch(err){ console.error(err); alert('Failed to delete the post'); }
+    }
   });
 
   // ===== QUERIES MANAGEMENT =====

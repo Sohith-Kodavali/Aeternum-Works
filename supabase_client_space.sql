@@ -384,3 +384,11 @@ insert into public.client_tasks (client_id, session, phase, title, description, 
 --  Done. Refresh clients.html — the Meher/Huma workspace shows Session ->
 --  Week -> Task for each website, with the shared quotation and milestones.
 -- ============================================================================
+
+-- ============================================================================
+--  SOCIAL MEDIA UPDATES  (Envirosys · 30-day plan)
+--  Stored in the settings key/value table — no extra table needed:
+--    key:   'social_posts_envirosystech'
+--    value: JSON array of { id, date, title, description, image (data URL) }
+--  Admin page writes it; clients.html reads it for the Social Media Updates pane.
+-- ============================================================================
