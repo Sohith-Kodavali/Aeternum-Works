@@ -907,7 +907,8 @@ body{background:var(--black);color:var(--white)}
 
   // ===== CLIENT CONTENT (used when the matching Supabase tables are unavailable/empty) =====
   var PROJECT_TOTALS = {
-    envirosystech: { total:900, currency:'USD' }
+    envirosystech: { total:900, currency:'USD' },
+    'foundation-seo': { total:1650, currency:'USD' }
   };
   var LOCAL_PROJECTS = {
     envirosystech: {
@@ -920,7 +921,8 @@ body{background:var(--black);color:var(--white)}
       name:'Meher Baba DC & Huma Foundation',
       tagline:'A shared SEO engagement for two websites, with a separate checklist and progress for each.',
       status:'active',
-      description:'Website audits and ongoing SEO work for Meher Baba DC and Huma Foundation. Project details, payment invoices and meeting schedules are shared across both websites.'
+      services:['Website audit','Technical SEO','On-page SEO','Content','Reporting & handover'],
+      description:'Two four-week SEO programs — one for Meher Baba DC and one for Huma Foundation — covering technical fixes, on-page optimization, content, reporting and handover. Each website keeps its own checklist and progress; project details, payment invoices and meeting schedules are shared across both websites.'
     }
   };
   var CLIENT_DOCS = {
@@ -935,12 +937,25 @@ body{background:var(--black);color:var(--white)}
       title:'Huma & Meher SEO Proposal',
       kind:'SEO proposal · PDF',
       eyebrow:'Project proposal',
-      desc:'The proposed SEO scope for Huma Foundation and Meher Baba DC.',
+      desc:'The proposed SEO scope and fixed-fee quotation for Huma Foundation and Meher Baba DC — $1,650 in three milestones of $550.',
       url:'foundation-seo/project-details/Huma_Meher_SEO_Proposal.pdf'
     }]
   };
   var LOCAL_INVOICES = {
-    'foundation-seo':[],
+    'foundation-seo':[
+      { invoice_no:'INV-2027-001', title:'Milestone 01 — Kickoff', period:'Milestone 1 of 3 · Two websites',
+        amount:550, currency:'USD', status:'pending', issue_date:'', due_date:'', paid_at:'',
+        file_url:'',
+        notes:'Milestone 01 of 3 · $550.00 · Total fixed fee $1,650.00' },
+      { invoice_no:'INV-2027-002', title:'Milestone 02 — After on-page work', period:'Milestone 2 of 3 · Two websites',
+        amount:550, currency:'USD', status:'pending', issue_date:'', due_date:'', paid_at:'',
+        file_url:'',
+        notes:'Milestone 02 of 3 · $550.00' },
+      { invoice_no:'INV-2027-003', title:'Milestone 03 — Handover', period:'Milestone 3 of 3 · Two websites',
+        amount:550, currency:'USD', status:'pending', issue_date:'', due_date:'', paid_at:'',
+        file_url:'',
+        notes:'Milestone 03 of 3 · $550.00' }
+    ],
     envirosystech:[
       { invoice_no:'INV-2026-004', title:'Final payment — project completion', period:'Final balance · Project close-out',
         amount:300, currency:'USD', status:'paid', issue_date:'2026-12-20', due_date:'2026-12-20', paid_at:'2026-12-20',
@@ -1030,8 +1045,27 @@ body{background:var(--black);color:var(--white)}
     desc:'Business listing citations and directory submissions.',
     items:CITATION_ITEMS
   };
+  var CONFIRM_GROUP = {
+    id:'confirm-start',
+    title:'Confirm before we start',
+    icon:'?',
+    kind:'list',
+    desc:'Details and confirmations we need from you before the SEO work begins.',
+    items:[
+      { title:'Squarespace plan & editor access — both websites', text:'Confirm the Squarespace plan for Huma Foundation and Meher Baba DC and give Aeternum editor access to both. The plan decides whether redirects and Code Injection (schema) are available.' },
+      { title:'Google account for GA4 & Search Console', text:'Tell us which Google account should own Google Analytics 4 and Search Console for each website.' },
+      { title:'Huma Foundation — donation processor', text:'Choose the payment processor for the donation page (PayPal, Stripe or Square) and confirm who owns the account.' },
+      { title:'Huma Foundation — final donate URL', text:'The Donate page currently sits at /contact-1. Confirm it should move to /donate.' },
+      { title:'Meher Baba DC — leftover template pages', text:'Confirm /family-law, /trusts-estates and /legal-terms are unused, so we can unpublish or redirect them.' },
+      { title:'Meher Baba DC — where Donate should point', text:'The Donate button points to /donations-bk, which is password-protected. Confirm the working destination.' },
+      { title:'Relationship between the two organisations', text:'Confirm the wording to use for the relationship between Huma Foundation and Meher Baba DC (shared EIN 87-2163849).' },
+      { title:'Program claims & health wording', text:'Approve the program descriptions and any health / wellness wording on the Huma Foundation pages.' },
+      { title:'Real social profile URLs — both websites', text:'Send the real Facebook, Instagram and X profile links for both websites, or approve removing the icons.' },
+      { title:'Physical meeting location (for Google Business Profile)', text:'Confirm whether either group has an eligible physical location or in-person service. If not, we skip Google Business Profile.' }
+    ]
+  };
   var CLIENT_TASKS = {
-    'foundation-seo':[ CITATION_GROUP ],
+    'foundation-seo':[ CONFIRM_GROUP, CITATION_GROUP ],
     'envirosystech':[ CITATION_GROUP ]
   };
 
